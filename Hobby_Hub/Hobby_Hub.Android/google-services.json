@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "370656918619",
+    "project_id": "hobbyhub-4f127",
+    "storage_bucket": "hobbyhub-4f127.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:370656918619:android:4d2a2009863db0cd4f937e",
+        "android_client_info": {
+          "package_name": "com.companyname.hobby_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3Dnu4S_Sija-Ob-SBzmleR4XHTpyKqTQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

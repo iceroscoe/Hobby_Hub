@@ -82,8 +82,8 @@ namespace Hobby_Hub.Models
             {
                 await result.ReadAsync();
                 int id = result.GetInt32(0);
-                string password = result.GetString(2);
-                string email = result.GetString(3);
+                string password = result.GetString(3);
+                string email = result.GetString(4);
                 return new User(id, login, password, email);
             }
             else
