@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             xmlns:serv="clr-namespace:Hobby_Hub.Services"
+             mc:Ignorable="d"
+             x:Class="Hobby_Hub.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource CommonPageBackground}"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView" xmlns:local="clr-namespace:Hobby_Hub.Views"
+             x:DataType="vm:LoginViewModel">
+
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <serv:PasswordVisibilityImageConverter x:Key="PasswordVisibilityImageConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <StackLayout Padding="10"
+                     VerticalOptions="Start"
+                     HorizontalOptions="FillAndExpand">
+
+            <!-- Welcome message -->
+            <Label Text="Добро пожаловать!"
+                FontSize="34"
+                Margin="10, 30, 0, 0"
+                FontAttributes="Bold"
+                />
+
+            <!-- Welcome message -->
+            <Label Text="Введите ваш логин и пароль!"
+                FontSize="18"
+                Margin="10, -8, 0, 0"
+                FontAttributes="Bold"
+                TextColor="#e8e6e6"/>
+
+            <!-- Login entry -->
+            <pancake:PancakeView
+            CornerRadius="20"
+            BackgroundColor="White"
+            Margin="0,150,0,-15"
+            Padding="10, 7, 10, 7">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <!-- Ширина изображения -->
+                        <ColumnDefinition Width="*" />
+                        <!-- Оставшееся пространство для поля ввода -->
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Изображение слева от поля ввода -->
+                    <Image Source="https://i.pinimg.com/originals/97/21/05/972105c5a775f38cf33d3924aea053f1.jpg" VerticalOptions="Center" WidthRequest="20" HeightRequest="20" Margin="0,0,0,0" Grid.Column="0" />
+
+                    <!-- Поле ввода -->
+                    <Entry
+                    Placeholder="Логин"
+                    Text="{Binding Login}"
+                    WidthRequest="100"
+                    BackgroundColor="Transparent"
+                    PlaceholderColor="Gray"
+                    TextColor="Black"
+                    Margin="0,0,0,0" Grid.Column="1" />
+                </Grid>
+            </pancake:PancakeView>
+
+
+
+
+            <!-- Password entry -->
+            <pancake:PancakeView
+            CornerRadius="20"
+            BackgroundColor="White"
+            Margin="0,20,0, 5"
+            Padding="10, 7, 10, 7">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <!-- Ширина изображения -->
+                        <ColumnDefinition Width="*" />
+                        <!-- Оставшееся пространство для поля ввода -->
+                        <ColumnDefinition Width="Auto" />
+                        <!-- Ширина изображения справа -->
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Изображение слева от поля ввода -->
+                    <Image
+                    Grid.Column="0"
+                    Source="https://w7.pngwing.com/pngs/975/821/png-transparent-password-manager-computer-icons-password-strength-password-safe-chang-miscellaneous-password-strength-password-safe-thumbnail.png"
+                    VerticalOptions="Center"
+                    WidthRequest="20"
+                    HeightRequest="20"
+                    Margin="0,0,0,0" />
+
+                    <!-- Поле ввода -->
+                    <Entry
+                    Grid.Column="1"
+                    Placeholder="Пароль"
+                    Text="{Binding Password}"
+                    IsPassword="{Binding IsPasswordVisible}"
+                    WidthRequest="100"
+                    BackgroundColor="Transparent"
+                    PlaceholderColor="Gray"
+                    TextColor="Black"
+                    Margin="0,0,0,0" />
+
+                    <!-- Изображение справа от поля ввода -->
+                    <Image Grid.Column="2"
+                    Source="{Binding IsPasswordVisible, Converter={StaticResource PasswordVisibilityImageConverter}}"                    
+                    VerticalOptions="Center"
+                    WidthRequest="30"
+                    HeightRequest="30"
+                    Margin="0,0,0,0"
+                    >
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding TogglePasswordVisibilityCommand}"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Grid>
+            </pancake:PancakeView>
+
+
+            <Frame IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">
+                <StackLayout>
+                    <Label Text="{Binding ValidationMessage}" HorizontalOptions="Center" TextColor="White" />
+                </StackLayout>
+            </Frame>
+
+
+            <!-- Login button -->
+            <Button Text="Войти"
+                    Command="{Binding LoginCommand}"
+                    HorizontalOptions="Center"
+                    BackgroundColor="Black"
+                    WidthRequest="150"
+                    CornerRadius="20"
+                    Margin="0,50,0,0"
+                    />
+
+            <!-- Forgot password button -->
+            <Button Text="Забыли пароль?"
+                    Command="{Binding}"
+                    HorizontalOptions="FillAndExpand"
+                    BackgroundColor="Transparent"
+                    Margin="0,10,0,0"/>
+
+            <!-- Registration button -->
+            <Button Text="Регистрация"
+                    Command="{Binding GoToRegisterPageCommand}"
+                    HorizontalOptions="FillAndExpand"
+                    BackgroundColor="Transparent"
+                    Margin="0,-10,0,0"/>
+
+            <!-- Social login button -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,5,0,0">
+                <Image Source="https://www.iconsdb.com/icons/preview/white/vk-xxl.png" HeightRequest="30" WidthRequest="30" Margin="0,0,10,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding}"/>
+                    </Image.GestureRecognizers>
+                </Image>
+                <Image Source="https://www.iconsdb.com/icons/preview/white/telegram-xxl.png" HeightRequest="30" WidthRequest="30">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding }"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </StackLayout>
+
+            <local:BottomNavigation
+    RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=X}"
+    RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
+    RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-60}"
+    HeightRequest="50" />
+        </StackLayout>
+    </ContentPage.Content>
+
+    
+</ContentPage>

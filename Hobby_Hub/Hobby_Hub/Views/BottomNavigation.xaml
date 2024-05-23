@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             x:Class="Hobby_Hub.Views.BottomNavigation"
+             BackgroundColor="Transparent"
+             x:DataType="vm:BottomNavigationViewModel">
+
+    <ContentView.BindingContext>
+        <vm:BottomNavigationViewModel />
+    </ContentView.BindingContext>
+
+    <RelativeLayout>
+        <!-- Ваша панель навигации -->
+        <Frame 
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=X}"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-50}"
+                HeightRequest="10"
+                BackgroundColor="White"
+                CornerRadius="5"
+                HasShadow="True"
+                HorizontalOptions="FillAndExpand"
+                VerticalOptions="End">
+
+            <!-- Ваши элементы навигации -->
+            <Grid ColumnSpacing="0" HorizontalOptions="FillAndExpand" VerticalOptions="CenterAndExpand">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Поиск -->
+                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="0" Margin="0,-15,0,0">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="SearchPage" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="https://cdn-icons-png.flaticon.com/512/711/711319.png" HeightRequest="24" WidthRequest="24"/>
+                    <Label Text="Поиск" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
+                </StackLayout>
+
+                <!-- Чат -->
+                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="1" Margin="0,-15,0,0">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="ChatPage" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="https://cdn-icons-png.flaticon.com/512/263/263051.png" HeightRequest="24" WidthRequest="24"/>
+                    <Label Text="Чат" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
+                </StackLayout>
+
+                <!-- События -->
+                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="2" Margin="0,-15,0,0">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="EventsPage" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="https://cdn-icons-png.flaticon.com/512/3995/3995725.png" HeightRequest="24" WidthRequest="24"/>
+                    <Label Text="События" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
+                </StackLayout>
+
+                <!-- Профиль -->
+                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="3" Margin="0,-15,0,0">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="ProfilePage" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="https://cdn-icons-png.flaticon.com/256/552/552848.png" HeightRequest="24" WidthRequest="24"/>
+                    <Label Text="Профиль" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
+                </StackLayout>
+            </Grid>
+        </Frame>
+    </RelativeLayout>
+</ContentView>

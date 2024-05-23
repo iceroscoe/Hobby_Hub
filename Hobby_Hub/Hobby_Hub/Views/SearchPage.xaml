@@ -1,0 +1,78 @@
+﻿<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Hobby_Hub.Views"
+             x:Class="Hobby_Hub.Views.SearchPage"
+             Background="{StaticResource CommonPageBackground}"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView">
+
+    <ContentPage.Content>
+        <Grid>
+            <ScrollView>
+                <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" Spacing="20" Padding="10">
+
+                    <!-- Бокс анкеты -->
+                    <Frame BackgroundColor="White" CornerRadius="20" HasShadow="True" Padding="0" HeightRequest="600" WidthRequest="350"
+                           AbsoluteLayout.LayoutBounds="0.5,0.2,AutoSize,AutoSize"
+                           AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <AbsoluteLayout>
+                            <!-- Фото -->
+                            <Image Source="https://icdn.lenta.ru/images/2022/09/28/14/20220928142939756/square_320_8eff977d593c86a4efaac968876291b3.jpg"
+                                   Aspect="AspectFill"
+                                   VerticalOptions="FillAndExpand"
+                                   HorizontalOptions="FillAndExpand"
+                                   AbsoluteLayout.LayoutBounds="0,0,1,1"
+                                   AbsoluteLayout.LayoutFlags="All" />
+
+                            <!-- Город -->
+                            <Label Text="Саратов"
+                                   FontSize="20"
+                                   TextColor="White"
+                                   Padding="5"
+                                   Margin="10"
+                                   FontAttributes="Bold"
+                                   AbsoluteLayout.LayoutBounds="0,0,AutoSize,AutoSize"
+                                   AbsoluteLayout.LayoutFlags="PositionProportional" />
+
+                            <!-- Имя, Фамилия, Возраст -->
+                            <StackLayout VerticalOptions="End" HorizontalOptions="Start" Margin="10"
+                                         AbsoluteLayout.LayoutBounds="0,1,AutoSize,AutoSize" AbsoluteLayout.LayoutFlags="PositionProportional">
+
+                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                    <Label Text="Дмитрий" FontSize="20" TextColor="White" FontAttributes="Bold" />
+                                    <Label Text="Язынин," FontSize="20" TextColor="White" FontAttributes="Bold" />
+                                    <Label Text="20" FontSize="20" TextColor="White" FontAttributes="Bold" />
+
+                                </StackLayout>
+
+                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                    <pancake:PancakeView BackgroundColor="#80000000" CornerRadius="10" Padding="5,2">
+                                        <Label Text="Видеоигры" FontSize="10" TextColor="White" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" />
+                                    </pancake:PancakeView>
+                                    <pancake:PancakeView BackgroundColor="#80000000" CornerRadius="10" Padding="5,2">
+                                        <Label Text="Программирование" FontSize="10" TextColor="White" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" />
+                                    </pancake:PancakeView>
+                                    <pancake:PancakeView BackgroundColor="#80000000" CornerRadius="10" Padding="5,2">
+                                        <Label Text="Аниме-девочки" FontSize="10" TextColor="White" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" />
+                                    </pancake:PancakeView>
+                                </StackLayout>
+                            </StackLayout>
+                        </AbsoluteLayout>
+                    </Frame>
+
+                    <!-- Кнопки лайка и дизлайка -->
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Orientation="Horizontal" Spacing="50" Margin="0,0,0,40">
+                        <Image Source="https://cdn-icons-png.flaticon.com/128/3670/3670220.png" HeightRequest="48" WidthRequest="48" />
+                        <Image Source="https://cdn-icons-png.flaticon.com/128/9014/9014358.png" HeightRequest="48" WidthRequest="48"/>
+                    </StackLayout>
+
+                </StackLayout>
+            </ScrollView>
+
+            <local:BottomNavigation
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=X}"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-60}"
+                HeightRequest="60" />
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

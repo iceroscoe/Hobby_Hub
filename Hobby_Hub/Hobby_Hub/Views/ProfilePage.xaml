@@ -1,0 +1,106 @@
+﻿<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Hobby_Hub.Views.ProfilePage"
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             Shell.NavBarIsVisible="True"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource CommonPageBackground}"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
+             x:DataType="vm:SetProfileInfoViewModel"
+             xmlns:local="clr-namespace:Hobby_Hub.Views">
+
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="0.9" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <StackLayout Spacing="40">
+
+            <!-- Содержимое страницы -->
+            <Frame BackgroundColor="White" CornerRadius="20" HasShadow="True" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" Padding="20" HeightRequest="500" WidthRequest="300">
+                <AbsoluteLayout>
+                    <!-- Здесь будет размещаться содержимое страницы профиля -->
+                    <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand">
+                        <pancake:PancakeView  
+                            CornerRadius="75" 
+                            HeightRequest="150" 
+                            WidthRequest="150"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <Image Source="https://cdn-icons-png.flaticon.com/512/5987/5987424.png"
+                                   Aspect="AspectFill" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="Center" />
+                        </pancake:PancakeView>
+
+                        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,10,0,0">
+                            <Label Text="Дмитрий" FontSize="20" TextColor="Black" />
+                            <Label Text="Язынин" FontSize="20" TextColor="Black" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,5,0,0">
+                            <Label Text="Саратов," FontSize="15" TextColor="Black" />
+                            <Label Text="20" FontSize="15" TextColor="Black" />
+                        </StackLayout>
+
+                        <Grid HorizontalOptions="Center" VerticalOptions="Center">
+                            <FlexLayout Direction="Row" JustifyContent="Center" AlignItems="Center" Wrap="Wrap">
+                                <!-- Боксы с интересами -->
+                                <pancake:PancakeView BackgroundColor="Black" CornerRadius="50" Margin="5" Padding="10,5">
+                                    <Label Text="Видеоигры" FontSize="10" TextColor="White" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" />
+                                </pancake:PancakeView>
+
+                                <pancake:PancakeView BackgroundColor="Black" CornerRadius="50" Margin="5" Padding="10,5">
+                                    <Label Text="Программирование" FontSize="10" TextColor="White" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" />
+                                </pancake:PancakeView>
+
+                                <pancake:PancakeView BackgroundColor="Black" CornerRadius="50" Margin="5" Padding="10,5">
+                                    <Label Text="Аниме-девочки" FontSize="10" TextColor="White" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" />
+                                </pancake:PancakeView>
+                            </FlexLayout>
+                        </Grid>
+
+                        <StackLayout HorizontalOptions="Center" Margin="0,5,0,0">
+                            <Label Text="Всем привет, я Дима. Я ищу себе настоящих друзей, которые будут играть со мной в компьютерные игры и смотреть Хованского." 
+                                   FontSize="15" 
+                                   TextColor="Black" 
+                                   HorizontalOptions="Center" 
+                                   HorizontalTextAlignment="Center" />
+                        </StackLayout>
+
+                    </StackLayout>
+
+                    <!-- Кнопка в правом верхнем углу -->
+                    <Image Source="https://cdn-icons-png.flaticon.com/512/650/650143.png"
+                           HeightRequest="24"
+                           WidthRequest="24"
+                           AbsoluteLayout.LayoutFlags="PositionProportional"
+                           AbsoluteLayout.LayoutBounds="1,0,AutoSize,AutoSize"
+                           Margin="0, -10, -10, 0"/>
+                </AbsoluteLayout>
+            </Frame>
+
+            <!-- Нижняя панель навигации -->
+            <local:BottomNavigation
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=X}"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-50}"
+                HeightRequest="50" />
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

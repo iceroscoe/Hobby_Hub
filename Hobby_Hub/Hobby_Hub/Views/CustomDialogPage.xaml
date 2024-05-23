@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             x:Class="Hobby_Hub.Views.CustomDialogPage"
+             BackgroundColor="Transparent">
+
+    <StackLayout BackgroundColor="White">
+        <Label x:Name="TitleLabel" FontSize="20" TextColor="Black" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand"/>
+        <Label x:Name="MessageLabel" FontSize="16" TextColor="Black" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand"/>
+        <Button x:Name="OKButton" TextColor="Black" Clicked="OnOKButtonClicked" HorizontalOptions="Center"/>
+    </StackLayout>
+
+</ContentPage>

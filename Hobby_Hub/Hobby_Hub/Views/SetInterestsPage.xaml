@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Hobby_Hub.Views.SetInterestsPage"
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource CommonPageBackground}"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
+             xmlns:animations="clr-namespace:Xamarin.Forms;assembly=Xamarin.Forms.Core"
+             >
+
+
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="0.9" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:SetProfileInfoViewModel />
+    </ContentPage.BindingContext>
+    
+    <ContentPage.Content>
+        <Grid Padding="10" RowSpacing="20">
+            <!-- Определение строк сетки -->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- Поиск -->
+                <RowDefinition Height="*" />
+                <!-- Список интересов -->
+                <RowDefinition Height="Auto" />
+                <!-- Кнопка Далее -->
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя часть с поиском -->
+            <StackLayout Grid.Row="0" Spacing="10">
+                <!-- Назад и Поиск -->
+                <StackLayout Orientation="Horizontal" VerticalOptions="Start">
+                    <Label Text="Поиск" FontSize="24" TextColor="White" HorizontalOptions="StartAndExpand" VerticalOptions="Center" />
+                </StackLayout>
+
+                <!-- Поисковая строка -->
+                <Frame BackgroundColor="White" CornerRadius="20" Padding="5,0">
+                    <StackLayout Orientation="Horizontal">
+                        <Image Source="https://cdn-icons-png.flaticon.com/128/54/54481.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                        <Entry Placeholder="Напишите, что вас интересует" FontSize="14" TextColor="Black" VerticalOptions="Center" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Актуальное -->
+                <Label Text="Актуальное" FontSize="18" TextColor="White" />
+            </StackLayout>
+
+            <!-- Список интересов -->
+            <ListView ItemsSource="{Binding Categories}" IsGroupingEnabled="True">
+                <ListView.GroupHeaderTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout BackgroundColor="LightGray" Padding="5">
+                                <Label Text="{Binding CategoryName}" FontAttributes="Bold" />
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.GroupHeaderTemplate>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Text="{Binding InterestName}" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <!--
+            <ListView Grid.Row="1" x:Name="InterestsList" SeparatorVisibility="Default">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Orientation="Horizontal" Padding="10,5">
+                                <Image Source="https://cdn-icons-png.flaticon.com/128/54/54481.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                                <Label Text="{Binding InterestName}" FontSize="16" TextColor="Black" VerticalOptions="Center" Margin="10,0,0,0" />
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            -->
+            <!-- Сообщение об ошибке -->
+            <Frame Grid.Row="1" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">
+                <StackLayout>
+                    <Label Text="{Binding ValidationMessage}" HorizontalOptions="Center" TextColor="White" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Кнопка Далее -->
+            <Button Grid.Row="2" Text="Далее"
+                Command="{Binding GoToPageCommand}"
+                CommandParameter="ProfilePage"
+                BackgroundColor="Black"
+                TextColor="White"
+                HorizontalOptions="Center"
+                WidthRequest="200"
+                HeightRequest="40"
+                CornerRadius="20"
+                Margin="0,30,0,0" />
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
