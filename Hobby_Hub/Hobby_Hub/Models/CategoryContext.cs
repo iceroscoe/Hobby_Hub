@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
@@ -12,9 +13,9 @@ namespace Hobby_Hub.Models
     {
         private static readonly string connectionString = "Server=93.185.159.1;Port=5432;Database=hobbyhubdb;User Id=postgres;Password=gjRLqyoGsQYr;";
 
-        public static async Task<List<Category>> GetCategoriesAsync()
+        public static async Task<ObservableCollection<Category>> GetCategoriesAsync()
         {
-            var categories = new List<Category>();
+            var categories = new ObservableCollection<Category>();
 
             string categoryQuery = "SELECT categoryid, categoryname FROM Category";
             string interestQuery = @"
@@ -42,6 +43,7 @@ namespace Hobby_Hub.Models
                     }
                 }
 
+                // Получение интересов для каждой категории
                 foreach (var category in categories)
                 {
                     using (var interestCmd = new NpgsqlCommand(interestQuery, connection))
