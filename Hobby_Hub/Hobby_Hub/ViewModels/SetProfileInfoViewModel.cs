@@ -191,7 +191,7 @@ namespace Hobby_Hub.ViewModels
 
                     case "ProfilePage":
                         User currentUser = await CurrentUser.getInstance();
-                        await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, lastName : LastName, bio : Bio);
+                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, lastName: LastName, bio: Bio));
 
                         await Shell.Current.GoToAsync("ProfilePage");
                         break;

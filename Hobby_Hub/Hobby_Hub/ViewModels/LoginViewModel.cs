@@ -81,9 +81,9 @@ namespace Hobby_Hub.ViewModels
                 }
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ValidationMessage = "Введен некорректный логин или пароль. Пожалуйста, попробуйте еще раз";
+                ValidationMessage = "Введен некорректный логин или пароль. Пожалуйста, попробуйте еще раз " + ex.Message;
                 IsInvalidData = true;
                 return;
             }
