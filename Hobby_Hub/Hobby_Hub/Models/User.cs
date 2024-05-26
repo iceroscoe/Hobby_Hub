@@ -133,7 +133,7 @@ namespace Hobby_Hub.Models
         {
             Profile = profile;
 
-            var query = "$UPDATE users SET profileid = '{profile.UserProfileId}' WHERE userid = '{UserId}'";
+            var query = $"UPDATE users SET profileid = '{profile.UserProfileId}' WHERE userid = '{UserId}'";
             int rowsAffected = await _connector.ExecuteNonQueryAsync(query);
             return rowsAffected > 0;
         }
