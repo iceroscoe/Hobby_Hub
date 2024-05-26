@@ -35,7 +35,7 @@ namespace Hobby_Hub.Models
 
         public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, string lastName = null, string city = null, string bio = null, byte[] image = null)
         {
-            var query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, city, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', {city}, '{image}'";
+            var query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, city, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', '{city}', '{image}')";
             await _connector.ExecuteNonQueryAsync(query);
 
             return new UserProfile(profileId, name, age, gender, lastName, city, bio, image);

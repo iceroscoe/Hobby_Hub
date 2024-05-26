@@ -16,7 +16,8 @@ namespace Hobby_Hub.Views
         public SetAgePage()
         {
             InitializeComponent();
-            BindingContext = new SetProfileInfoViewModel();
+            Shell.SetFlyoutBehavior(this, FlyoutBehavior.Disabled);
+            BindingContext = App.profileInfoViewModel;
         }
     }
 }

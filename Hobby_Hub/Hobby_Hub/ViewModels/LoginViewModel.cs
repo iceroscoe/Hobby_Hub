@@ -65,13 +65,20 @@ namespace Hobby_Hub.ViewModels
         {
             try
             {
-                User user = await User.getUserByLogin(Login);
+                User user = await CurrentUser.getInstance(login : Login);
                 if (!PasswordHashing.VerifyPassword(Password, user.Password)) throw new InvalidOperationException();
 
                 if (!await AuthenticateUser(user.Email))
                     return;
 
-                await Shell.Current.GoToAsync("SetNamePage");
+                if (user.Profile != null)
+                {
+                    await Shell.Current.GoToAsync("ProfilePage");
+                }
+                else
+                {
+                    await Shell.Current.GoToAsync("SetNamePage");
+                }
 
             }
             catch (Exception)

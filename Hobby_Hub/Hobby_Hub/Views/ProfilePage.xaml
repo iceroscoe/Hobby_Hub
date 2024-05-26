@@ -8,25 +8,8 @@
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
              xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
-             x:DataType="vm:SetProfileInfoViewModel"
-             xmlns:local="clr-namespace:Hobby_Hub.Views">
-
-    <ContentPage.Resources>
-        <Style TargetType="Button">
-            <Setter Property="VisualStateManager.VisualStateGroups">
-                <VisualStateGroupList>
-                    <VisualStateGroup x:Name="CommonStates">
-                        <VisualState x:Name="Normal" />
-                        <VisualState x:Name="Pressed">
-                            <VisualState.Setters>
-                                <Setter Property="Scale" Value="0.9" />
-                            </VisualState.Setters>
-                        </VisualState>
-                    </VisualStateGroup>
-                </VisualStateGroupList>
-            </Setter>
-        </Style>
-    </ContentPage.Resources>
+             xmlns:local="clr-namespace:Hobby_Hub.Views"
+             x:DataType="vm:ProfileViewModel">
 
     <ContentPage.Content>
         <StackLayout Spacing="40">
@@ -49,13 +32,14 @@
                         </pancake:PancakeView>
 
                         <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,10,0,0">
-                            <Label Text="Дмитрий" FontSize="20" TextColor="Black" />
-                            <Label Text="Язынин" FontSize="20" TextColor="Black" />
+                            <Label Text="{Binding CurrentUserProfile.Name}" FontSize="20" TextColor="Black" />
+                            <Label Text="{Binding CurrentUserProfile.LastName}" FontSize="20" TextColor="Black" />
                         </StackLayout>
 
                         <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,5,0,0">
-                            <Label Text="Саратов," FontSize="15" TextColor="Black" />
-                            <Label Text="20" FontSize="15" TextColor="Black" />
+                            <Label Text="{Binding CurrentUserProfile.City}" FontSize="15" TextColor="Black" />
+                            <Label Text=", " FontSize="15" TextColor="Black" />
+                            <Label Text="{Binding CurrentUserProfile.Age}" FontSize="15" TextColor="Black" />
                         </StackLayout>
 
                         <Grid HorizontalOptions="Center" VerticalOptions="Center">
@@ -76,7 +60,7 @@
                         </Grid>
 
                         <StackLayout HorizontalOptions="Center" Margin="0,5,0,0">
-                            <Label Text="Всем привет, я Дима. Я ищу себе настоящих друзей, которые будут играть со мной в компьютерные игры и смотреть Хованского." 
+                            <Label Text="{Binding CurrentUserProfile.Bio}" 
                                    FontSize="15" 
                                    TextColor="Black" 
                                    HorizontalOptions="Center" 

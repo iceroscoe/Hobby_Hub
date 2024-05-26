@@ -16,7 +16,7 @@ namespace Hobby_Hub.Views
         public ProfilePage()
         {
             InitializeComponent();
-            BindingContext = new SetProfileInfoViewModel();
+            BindingContext = new ProfileViewModel();
         }
     }
 }

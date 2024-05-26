@@ -9,11 +9,11 @@ namespace Hobby_Hub.Models
         private CurrentUser() { }
 
 
-        public static async Task<User> getInstance(string email = null, string login = null, string password = null, string confirmPassword = null)
+        public static async Task<User> getInstance(string login = null)
         {
-            if (_instance == null && email != null && login != null && password != null && confirmPassword != null)
+            if (_instance == null && login != null)
             {
-                _instance = await User.CreateUser(email, login, password, confirmPassword);
+                _instance = await User.getUserByLogin(login);
             }
 
             return _instance;

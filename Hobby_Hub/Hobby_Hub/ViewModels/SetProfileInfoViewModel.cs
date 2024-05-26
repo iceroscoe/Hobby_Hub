@@ -139,7 +139,7 @@ namespace Hobby_Hub.ViewModels
             {
                 switch (page)
                 {
-                    case "SetNamePage":
+                    case "SetNamePage1":
                         await Shell.Current.GoToAsync("SetNamePage");
                         break;
 
@@ -184,12 +184,15 @@ namespace Hobby_Hub.ViewModels
                         break;
 
                     case "SetInterestsPage":
-                        Categories = await CategoryContext.GetCategoriesAsync();
+                        //Categories = await CategoryContext.GetCategoriesAsync();
 
                         await Shell.Current.GoToAsync("SetInterestsPage");
                         break;
 
                     case "ProfilePage":
+                        User currentUser = await CurrentUser.getInstance();
+                        await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, lastName : LastName, bio : Bio);
+
                         await Shell.Current.GoToAsync("ProfilePage");
                         break;
 

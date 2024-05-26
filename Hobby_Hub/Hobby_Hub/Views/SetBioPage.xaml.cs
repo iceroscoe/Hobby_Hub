@@ -17,10 +17,8 @@ namespace Hobby_Hub.Views
         public SetBioPage()
         {
             InitializeComponent();
-
             Shell.SetFlyoutBehavior(this, FlyoutBehavior.Disabled);
-            BindingContext = new SetProfileInfoViewModel();
-
+            BindingContext = App.profileInfoViewModel;
         }
     }
 }
