@@ -93,7 +93,11 @@ namespace Hobby_Hub.Models
                 int id = result.GetInt32(0);
                 string password = result.GetString(2);
                 string email = result.GetString(3);
-                int profileId = result.GetInt32(1);
+                int profileId = 0;
+                if (result.GetString(1) != null) 
+                {
+                     profileId = result.GetInt32(1);
+                }
 
                 return new User(id, login, password, email, await UserProfile.GetProfileById(profileId));
             }
