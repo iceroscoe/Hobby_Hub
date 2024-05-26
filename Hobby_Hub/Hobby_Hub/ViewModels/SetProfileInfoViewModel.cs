@@ -3,6 +3,7 @@ using Hobby_Hub.Services;
 using Hobby_Hub.Views;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -62,8 +63,8 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _photo, value);
         }
 
-        private List<Category> _categories;
-        public List<Category> Categories
+        private ObservableCollection<Category> _categories;
+        public ObservableCollection<Category> Categories
         {
             get => _categories;
             set => SetProperty(ref _categories, value);
@@ -138,7 +139,7 @@ namespace Hobby_Hub.ViewModels
             {
                 switch (page)
                 {
-                    case "SetNamePage":
+                    case "SetNamePage1":
                         await Shell.Current.GoToAsync("SetNamePage");
                         break;
 
@@ -183,12 +184,15 @@ namespace Hobby_Hub.ViewModels
                         break;
 
                     case "SetInterestsPage":
-                        Categories = await CategoryContext.GetCategoriesAsync();
+                        //Categories = await CategoryContext.GetCategoriesAsync();
 
                         await Shell.Current.GoToAsync("SetInterestsPage");
                         break;
 
                     case "ProfilePage":
+                        User currentUser = await CurrentUser.getInstance();
+                        await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, lastName : LastName, bio : Bio);
+
                         await Shell.Current.GoToAsync("ProfilePage");
                         break;
 

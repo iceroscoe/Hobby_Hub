@@ -16,8 +16,8 @@ namespace Hobby_Hub.Views
         public SetPhotoPage()
         {
             InitializeComponent();
-            BindingContext = new SetProfileInfoViewModel();
-
+            Shell.SetFlyoutBehavior(this, FlyoutBehavior.Disabled);
+            BindingContext = App.profileInfoViewModel;
         }
     }
 }
