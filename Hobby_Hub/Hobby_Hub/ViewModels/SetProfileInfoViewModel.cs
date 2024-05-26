@@ -3,6 +3,7 @@ using Hobby_Hub.Services;
 using Hobby_Hub.Views;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -62,8 +63,8 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _photo, value);
         }
 
-        private List<Category> _categories;
-        public List<Category> Categories
+        private ObservableCollection<Category> _categories;
+        public ObservableCollection<Category> Categories
         {
             get => _categories;
             set => SetProperty(ref _categories, value);

@@ -10,7 +10,7 @@
              Background="{StaticResource CommonPageBackground}"
              xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
              xmlns:animations="clr-namespace:Xamarin.Forms;assembly=Xamarin.Forms.Core"
-             >
+             x:DataType="vm:SetProfileInfoViewModel">
 
 
     <ContentPage.Resources>
@@ -66,22 +66,7 @@
             </StackLayout>
 
             <!-- Список интересов -->
-            <ListView ItemsSource="{Binding Categories}" IsGroupingEnabled="True">
-                <ListView.GroupHeaderTemplate>
-                    <DataTemplate>
-                        <ViewCell>
-                            <StackLayout BackgroundColor="LightGray" Padding="5">
-                                <Label Text="{Binding CategoryName}" FontAttributes="Bold" />
-                            </StackLayout>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.GroupHeaderTemplate>
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <TextCell Text="{Binding InterestName}" />
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
+           
             <!--
             <ListView Grid.Row="1" x:Name="InterestsList" SeparatorVisibility="Default">
                 <ListView.ItemTemplate>
