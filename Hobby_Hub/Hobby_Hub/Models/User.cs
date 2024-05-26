@@ -94,7 +94,7 @@ namespace Hobby_Hub.Models
                 string password = result.GetString(2);
                 string email = result.GetString(3);
                 int profileId = 0;
-                if (result.IsDBNull(1)) 
+                if (!result.IsDBNull(1)) 
                 {
                      profileId = result.GetInt32(1);
                 }
