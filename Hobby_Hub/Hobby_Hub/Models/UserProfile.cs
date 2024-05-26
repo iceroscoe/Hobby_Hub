@@ -67,7 +67,7 @@ namespace Hobby_Hub.Models
 
         public async Task<bool> SaveUserProfile()
         {
-            var query = $"UPDATE user_profiles SET name = '{Name}', lastName = '{LastName}', age = '{Age}', gender = '{Gender}', bio = '{Bio}', city = '{City}, 'image = '{Image}' WHERE name = '{Name}' AND lastName = '{LastName}'";
+            var query = $"UPDATE user_profiles SET name = '{Name}', lastName = '{LastName}', age = '{Age}', gender = '{Gender}', bio = '{Bio}', city = '{City}', 'image = '{Image}' WHERE name = '{Name}' AND lastName = '{LastName}'";
             int rowsAffected = await _connector.ExecuteNonQueryAsync(query);
             return rowsAffected > 0;
         }
