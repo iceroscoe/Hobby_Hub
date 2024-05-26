@@ -41,6 +41,30 @@ namespace Hobby_Hub.Models
             return new UserProfile(profileId, name, age, gender, lastName, city, bio, image);
         }
 
+        public static async Task<UserProfile> GetProfileById(int profileId)
+        {
+            var query = $"SELECT * FROM userprofile WHERE profileid = '{profileId}'";
+            var result = await _connector.ExecuteReaderAsync(query);
+
+            if (result.HasRows)
+            {
+                await result.ReadAsync();
+                string name = result.GetString(1);
+                string lastName = result.GetString(2);
+                int age = result.GetInt32(3);
+                string gender = result.GetString(4);
+                string city = result.GetString(5);
+                string bio = result.GetString(6);
+                byte[] image = result.GetFieldValue<byte[]>(7);
+
+                return new UserProfile(profileId, name, age, gender, lastName, city, bio, image);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         public async Task<bool> SaveUserProfile()
         {
             var query = $"UPDATE user_profiles SET name = '{Name}', lastName = '{LastName}', age = '{Age}', gender = '{Gender}', bio = '{Bio}', city = '{City}, 'image = '{Image}' WHERE name = '{Name}' AND lastName = '{LastName}'";

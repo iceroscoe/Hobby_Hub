@@ -27,6 +27,15 @@ namespace Hobby_Hub.Models
             Email = email;
         }
 
+        private User(int id, string login, string password, string email, UserProfile profile)
+        {
+            UserId = id;
+            Login = login;
+            Password = password;
+            Email = email;
+            Profile = profile;
+        }
+
         public static async Task<User> CreateUser(string email, string login, string password, string confirmPassword)
         {
             
@@ -84,7 +93,9 @@ namespace Hobby_Hub.Models
                 int id = result.GetInt32(0);
                 string password = result.GetString(2);
                 string email = result.GetString(3);
-                return new User(id, login, password, email);
+                int profileId = result.GetInt32(1);
+
+                return new User(id, login, password, email, await UserProfile.GetProfileById(profileId));
             }
             else
             {
