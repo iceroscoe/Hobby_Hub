@@ -18,7 +18,6 @@ namespace Hobby_Hub.Views
 		{
 			InitializeComponent ();
             Shell.SetFlyoutBehavior(this, FlyoutBehavior.Disabled);
-            BindingContext = App.profileInfoViewModel;
             //    var collectionView = new CollectionView
             //    {
             //        ItemTemplate = new DataTemplate(() =>

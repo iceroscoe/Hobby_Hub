@@ -1,14 +1,18 @@
 ﻿using Hobby_Hub.Models;
 using Hobby_Hub.Services;
 using Hobby_Hub.Views;
+using Plugin.Media.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Drawing.Imaging;
+using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Xamarin.Essentials;
 using Xamarin.Forms;
+using static System.Net.WebRequestMethods;
 
 namespace Hobby_Hub.ViewModels
 {
@@ -56,8 +60,8 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _bio, value);
         }
 
-        private ImageSource _photo;
-        public ImageSource Photo
+        private string _photo;
+        public string Photo
         {
             get => _photo;
             set => SetProperty(ref _photo, value);
@@ -131,6 +135,11 @@ namespace Hobby_Hub.ViewModels
             SetOrСhangePhotoCommand = new Command(SetOrСhangePhoto);
             DeletePhotoCommand = new Command(DeletePhoto);
 
+            InitializeCategory();
+        }
+        private async void InitializeCategory()
+        {
+            Categories = await CategoryContext.GetCategoriesAsync();
         }
 
         public async Task GoToPage(string page)
@@ -191,7 +200,7 @@ namespace Hobby_Hub.ViewModels
 
                     case "ProfilePage":
                         User currentUser = await CurrentUser.getInstance();
-                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, lastName: LastName, bio: Bio));
+                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, lastName: LastName, bio: Bio, image: Photo == null ? "https://cdn-icons-png.freepik.com/512/5987/5987424.png" : Photo));
 
                         await Shell.Current.GoToAsync("ProfilePage");
                         break;
@@ -238,11 +247,11 @@ namespace Hobby_Hub.ViewModels
 
         private async void SetOrСhangePhoto()
         {
-            var photo = await MediaPicker.PickPhotoAsync();
+            FileResult photo = await MediaPicker.PickPhotoAsync();
 
             if (photo != null)
             {
-                Photo = ImageSource.FromFile(photo.FullPath);
+                Photo = photo.FullPath;
             }
         }
 
