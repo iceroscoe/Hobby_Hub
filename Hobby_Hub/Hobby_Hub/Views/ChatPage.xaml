@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Hobby_Hub.Views.ChatPage"
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels" xmlns:local="clr-namespace:Hobby_Hub.Views"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource CommonPageBackground}">
+
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="0.9" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <RelativeLayout>
+            <Grid Padding="10" RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Y}"
+                  RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-50}"
+                  RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Header with Search and Back button -->
+                <Grid Grid.Row="0" Padding="0,0,10,0" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <ImageButton Source="https://img.icons8.com/ios-filled/80/FFFFFF/back.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="0" VerticalOptions="Center" Margin="0,0,10,0" />
+                    <Label Text="Чат" FontSize="18" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Grid.Column="1" Margin="0,0,0,0"/>
+                    <ImageButton Source="https://img.icons8.com/ios/50/FFFFFF/search--v1.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="2" VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Chat list section -->
+                <ListView Grid.Row="1" x:Name="ChatList" ItemsSource="{Binding Chats}" SeparatorVisibility="Default" Margin="0,20,0,0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <StackLayout Orientation="Horizontal" Padding="10,5">
+                                    <Frame WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="Gray" VerticalOptions="Center">
+                                        <Image Source="{Binding ProfilePicture}" Aspect="AspectFill" />
+                                    </Frame>
+                                    <StackLayout Orientation="Vertical" VerticalOptions="Center" Margin="10,0,0,0">
+                                        <Label Text="{Binding UserName}" FontSize="16" TextColor="White" />
+                                        <Label Text="{Binding LastMessage}" FontSize="14" TextColor="White" />
+                                    </StackLayout>
+                                    <Label Text="{Binding LastMessageTime}" FontSize="14" TextColor="White" HorizontalOptions="EndAndExpand" VerticalOptions="Center"/>
+                                </StackLayout>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <!-- Section when no messages are available -->
+                <StackLayout Grid.Row="1" VerticalOptions="CenterAndExpand" HorizontalOptions="Center" IsVisible="{Binding IsChatListEmpty}">
+                    <Image Source="https://img.icons8.com/ios/80/FFFFFF/messages-mac.png" WidthRequest="80" HeightRequest="80"/>
+                    <Label Text="У вас пока нет сообщений" FontSize="18" TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="Вы можете пригласить своих друзей" FontSize="14" TextColor="White" HorizontalOptions="Center"/>
+                    <Button Text="Пригласить" BackgroundColor="Black" WidthRequest="150" CornerRadius="20"/>
+                </StackLayout>
+            </Grid>
+
+            <local:BottomNavigation
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-50}"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
+                HeightRequest="50" />
+        </RelativeLayout>
+    </ContentPage.Content>
+</ContentPage>

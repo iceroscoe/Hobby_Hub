@@ -31,6 +31,9 @@ namespace Hobby_Hub
 
             Routing.RegisterRoute(nameof(SearchPage), typeof(SearchPage));
 
+            Routing.RegisterRoute(nameof(ChatPage), typeof(ChatPage));
+
+
         }
 
         private async void OnMenuItemClicked(object sender, EventArgs e)
