@@ -11,8 +11,7 @@
              Background="{StaticResource CommonPageBackground}"
              xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
              xmlns:animations="clr-namespace:Xamarin.Forms;assembly=Xamarin.Forms.Core"
-             >
-
+             x:Name="ContentPage">
 
     <ContentPage.Resources>
         <Style TargetType="Button">
@@ -34,14 +33,14 @@
     <ContentPage.BindingContext>
         <vm:SetProfileInfoViewModel />
     </ContentPage.BindingContext>
-    
+
     <ContentPage.Content>
-        <Grid Padding="10" RowSpacing="20">
+        <Grid Padding="10" RowSpacing="0">
             <!-- Определение строк сетки -->
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <!-- Поиск -->
-                <RowDefinition Height="*" />
+                <RowDefinition Height="600" />
                 <!-- Список интересов -->
                 <RowDefinition Height="Auto" />
                 <!-- Кнопка Далее -->
@@ -61,50 +60,56 @@
                         <Entry Placeholder="Напишите, что вас интересует" FontSize="14" TextColor="Black" VerticalOptions="Center" />
                     </StackLayout>
                 </Frame>
-                
-                <!-- Список интересов -->
-                <ListView ItemsSource="{Binding Categories}">
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <ViewCell IsEnabled="False">
-                                <StackLayout>
-                                    <Label Text="{Binding CategoryName}" FontAttributes="Bold" />
-                                    <ListView ItemsSource="{Binding Interests}">
-                                        <ListView.ItemTemplate>
-                                            <DataTemplate>
-                                                <ViewCell>
-                                                    <StackLayout Margin="20,0,0,0">
-                                                        <Label Text="{Binding InterestName}" />
-                                                    </StackLayout>
-                                                </ViewCell>
-                                            </DataTemplate>
-                                        </ListView.ItemTemplate>
-                                    </ListView>
-                                </StackLayout>
-                            </ViewCell>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
             </StackLayout>
 
+            <!-- Список интересов -->
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Categories}" Margin="0">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Spacing="0" Padding="0">
+                            <!-- Категория -->
+                            <Label Text="{Binding CategoryName}" FontAttributes="Bold" TextColor="White" Margin="0" Padding="0" FontSize="36"/>
+                            <!-- Интересы -->
+                            <CollectionView ItemsSource="{Binding Interests}" SelectionMode="Multiple" SelectedItems="{Binding SelectedInterests}" SelectionChangedCommand="{Binding BindingContext.InterestSelectedCommand, Source={x:Reference Name=ContentPage}}" Margin="0">
+                                <CollectionView.ItemsLayout>
+                                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+                                </CollectionView.ItemsLayout>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding InterestName}" TextColor="White" Margin="20,0,0,0" Padding="0" FontSize="18"/>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
             <!-- Сообщение об ошибке -->
-            <Frame Grid.Row="1" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">
+            <Frame Grid.Row="2" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">
                 <StackLayout>
                     <Label Text="{Binding ValidationMessage}" HorizontalOptions="Center" TextColor="White" />
                 </StackLayout>
             </Frame>
 
             <!-- Кнопка Далее -->
-            <Button Grid.Row="2" Text="Далее"
+            <Button Grid.Row="3" Text="Далее"
                 Command="{Binding GoToPageCommand}"
                 CommandParameter="ProfilePage"
                 BackgroundColor="Black"
                 TextColor="White"
                 HorizontalOptions="Center"
-                WidthRequest="200"
+                VerticalOptions="End"
+                WidthRequest="150"
                 HeightRequest="40"
                 CornerRadius="20"
-                Margin="0,30,0,0" />
+                Margin="0,10,0,10"
+                Padding="0" />
+
         </Grid>
     </ContentPage.Content>
 </ContentPage>
