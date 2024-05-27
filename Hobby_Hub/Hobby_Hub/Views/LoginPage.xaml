@@ -169,13 +169,14 @@
                 </Image>
             </StackLayout>
 
-            <!--
+
             <local:BottomNavigation
-            RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=X}"
-            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
-            RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-60}"
-            HeightRequest="50" />
-            -->
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=X}"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-50}"
+                HeightRequest="50" />
+
+
         </StackLayout>
     </ContentPage.Content>
 
