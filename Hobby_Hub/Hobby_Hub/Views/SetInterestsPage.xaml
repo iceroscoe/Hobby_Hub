@@ -5,12 +5,13 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              x:Class="Hobby_Hub.Views.SetInterestsPage"
              xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             xmlns:ml="clr-namespace:Hobby_Hub.Models"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
              xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
              xmlns:animations="clr-namespace:Xamarin.Forms;assembly=Xamarin.Forms.Core"
-             x:DataType="vm:SetProfileInfoViewModel">
+             >
 
 
     <ContentPage.Resources>
@@ -60,27 +61,32 @@
                         <Entry Placeholder="Напишите, что вас интересует" FontSize="14" TextColor="Black" VerticalOptions="Center" />
                     </StackLayout>
                 </Frame>
-
-                <!-- Актуальное -->
-                <Label Text="Актуальное" FontSize="18" TextColor="White" />
+                
+                <!-- Список интересов -->
+                <ListView ItemsSource="{Binding Categories}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell IsEnabled="False">
+                                <StackLayout>
+                                    <Label Text="{Binding CategoryName}" FontAttributes="Bold" />
+                                    <ListView ItemsSource="{Binding Interests}">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <ViewCell>
+                                                    <StackLayout Margin="20,0,0,0">
+                                                        <Label Text="{Binding InterestName}" />
+                                                    </StackLayout>
+                                                </ViewCell>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </StackLayout>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
             </StackLayout>
 
-            <!-- Список интересов -->
-           
-            <!--
-            <ListView Grid.Row="1" x:Name="InterestsList" SeparatorVisibility="Default">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <ViewCell>
-                            <StackLayout Orientation="Horizontal" Padding="10,5">
-                                <Image Source="https://cdn-icons-png.flaticon.com/128/54/54481.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
-                                <Label Text="{Binding InterestName}" FontSize="16" TextColor="Black" VerticalOptions="Center" Margin="10,0,0,0" />
-                            </StackLayout>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-            -->
             <!-- Сообщение об ошибке -->
             <Frame Grid.Row="1" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">
                 <StackLayout>
