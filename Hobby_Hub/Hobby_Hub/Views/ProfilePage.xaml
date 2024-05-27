@@ -25,7 +25,7 @@
                             WidthRequest="150"
                             HorizontalOptions="Center"
                             VerticalOptions="Center">
-                            <Image Source="https://cdn-icons-png.flaticon.com/512/5987/5987424.png"
+                            <Image Source="{Binding CurrentUserProfile.Image}"
                                    Aspect="AspectFill" 
                                    VerticalOptions="Center" 
                                    HorizontalOptions="Center" />

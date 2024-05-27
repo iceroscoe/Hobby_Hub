@@ -71,21 +71,21 @@
                     <Button ImageSource="https://img.icons8.com/external-tanah-basah-basic-outline-tanah-basah/500/external-add-photo-multimedia-tanah-basah-basic-outline-tanah-basah.png"  
                             Margin="0,0,0,0"
                             Command="{Binding SetOrСhangePhotoCommand}"
-                            IsVisible="{Binding Photo.IsEmpty}"/>
+                            IsVisible="{Binding Photo, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=Inverse}"/>
 
                     <Label Text="Нажмите для выбора фото"
                         TextColor="Gray"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         Margin="0,240,0,0"
-                        IsVisible="{Binding Photo.IsEmpty}"/>
+                        IsVisible="{Binding Photo, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=Inverse}"/>
 
                     <Label Text="(необязательно)"
                         TextColor="Gray"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         Margin="0,270,0,0"
-                        IsVisible="{Binding Photo.IsEmpty}"/>
+                        IsVisible="{Binding Photo, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=Inverse}"/>
 
                     <!-- ImageButton в правом верхнем углу -->
                     <ImageButton Source="https://img.icons8.com/material-rounded/100/cancel--v1.png"

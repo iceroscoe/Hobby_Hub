@@ -1,9 +1,12 @@
 ﻿using Hobby_Hub.Models;
 using Hobby_Hub.Services;
 using Hobby_Hub.Views;
+using Plugin.Media.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Drawing.Imaging;
+using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -56,8 +59,8 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _bio, value);
         }
 
-        private ImageSource _photo;
-        public ImageSource Photo
+        private string _photo;
+        public string Photo
         {
             get => _photo;
             set => SetProperty(ref _photo, value);
@@ -238,11 +241,11 @@ namespace Hobby_Hub.ViewModels
 
         private async void SetOrСhangePhoto()
         {
-            var photo = await MediaPicker.PickPhotoAsync();
+            FileResult photo = await MediaPicker.PickPhotoAsync();
 
             if (photo != null)
             {
-                Photo = ImageSource.FromFile(photo.FullPath);
+                Photo = photo.FullPath;
             }
         }
 

@@ -12,11 +12,17 @@ namespace Hobby_Hub.Services
         {
             if (value == null)
             {
-                return false;
+                if (parameter != null && parameter.ToString() == "Inverse")
+                    return true;
+                else
+                    return false;
             }
             else
             {
-                return true;
+                if (parameter != null && parameter.ToString() == "Inverse")
+                    return false;
+                else
+                    return true;
             }
         }
 
