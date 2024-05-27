@@ -28,8 +28,8 @@ namespace Hobby_Hub.ViewModels
                         await Shell.Current.GoToAsync("SearchPage");
                         break;
 
-                    case "s":
-                        await Shell.Current.GoToAsync("");
+                    case "ChatPage":
+                        await Shell.Current.GoToAsync("ChatPage");
                         break;
 
                     case "ss":

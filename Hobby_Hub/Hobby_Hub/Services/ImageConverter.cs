@@ -24,7 +24,7 @@ namespace Hobby_Hub.Services
             }
         }
 
-/*
+
         public static void SaveImageToDatabase(int profileId, Image image)
         {
             byte[] imageData = ImageToByteArray(image);
@@ -75,6 +75,6 @@ namespace Hobby_Hub.Services
             }
 
             return null;
-        }*/
+        }
     }
 }

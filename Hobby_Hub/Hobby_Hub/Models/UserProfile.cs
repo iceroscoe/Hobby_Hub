@@ -19,9 +19,9 @@ namespace Hobby_Hub.Models
         public string Gender { get; set; }
         public string City { get; set; }
         public string Bio { get; set; }
-        public byte[] Image { get; set; }
+        public string Image { get; set; }
 
-        private UserProfile(int profileId, string name, int age, string gender, string lastName = null, string city = null, string bio = null, byte[] image = null)
+        private UserProfile(int profileId, string name, int age, string gender, string lastName = null, string city = null, string bio = null, string image = null)
         {
             UserProfileId = profileId;
             Name = name;
@@ -33,7 +33,7 @@ namespace Hobby_Hub.Models
             Image = image;
         }
 
-        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, string lastName = null, string city = null, string bio = null, byte[] image = null)
+        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, string lastName = null, string city = null, string bio = null, string image = null)
         {
             var query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, city, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', '{city}', '{image}')";
             await _connector.ExecuteNonQueryAsync(query);
@@ -55,7 +55,7 @@ namespace Hobby_Hub.Models
                 string gender = result.GetString(4);
                 string city = result.GetString(5);
                 string bio = result.GetString(6);
-                byte[] image = result.GetFieldValue<byte[]>(7);
+                string image = result.GetString(7);
 
                 return new UserProfile(profileId, name, age, gender, lastName, city, bio, image);
             }

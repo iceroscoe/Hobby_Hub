@@ -12,8 +12,9 @@
              x:DataType="vm:ProfileViewModel">
 
     <ContentPage.Content>
+            
         <StackLayout Spacing="40">
-
+    
             <!-- Содержимое страницы -->
             <Frame BackgroundColor="White" CornerRadius="20" HasShadow="True" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" Padding="20" HeightRequest="500" WidthRequest="300">
                 <AbsoluteLayout>
