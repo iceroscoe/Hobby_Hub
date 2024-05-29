@@ -12,7 +12,7 @@ namespace Hobby_Hub.ViewModels
 {
     public class RegisterViewModel : BaseViewModel
     {
-        private readonly IDialogService _dialogService = DependencyService.Get<IDialogService>();
+        private readonly IDialogService _dialogService;
 
         //public event PropertyChangedEventHandler PropertyChanged;
 
@@ -76,11 +76,12 @@ namespace Hobby_Hub.ViewModels
         public ICommand TogglePasswordVisibilityCommand { get; private set; }
         public ICommand ToggleConfirmPasswordVisibilityCommand { get; private set; }
 
-        public RegisterViewModel()
+        public RegisterViewModel(IDialogService dialogService)
         {
             RegisterCommand = new Command(OnRegisterClicked);
             TogglePasswordVisibilityCommand = new Command(TogglePasswordVisibility);
             ToggleConfirmPasswordVisibilityCommand = new Command(ToggleConfirmPasswordVisibility);
+            _dialogService = dialogService;
         }
 
         private async void OnRegisterClicked(object obj)

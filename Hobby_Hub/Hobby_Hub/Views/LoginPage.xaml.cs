@@ -22,7 +22,7 @@ namespace Hobby_Hub.Views
 
             //var dbQuery = new DBQuery("Server=93.185.159.1;Port=5432;Database=hobbyhubdb;User Id=postgres;Password=gjRLqyoGsQYr;");
 
-            BindingContext = new LoginViewModel();
+            BindingContext = new LoginViewModel(DependencyService.Get<IDialogService>());
         }
 
         protected override void OnAppearing()

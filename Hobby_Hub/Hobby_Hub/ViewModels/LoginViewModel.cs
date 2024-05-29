@@ -12,7 +12,7 @@ namespace Hobby_Hub.ViewModels
 {
     public class LoginViewModel : BaseViewModel
     {
-        private readonly IDialogService _dialogService = DependencyService.Get<IDialogService>();
+        private readonly IDialogService _dialogService;
 
         private string _login;
         public string Login
@@ -56,13 +56,15 @@ namespace Hobby_Hub.ViewModels
         public ICommand GoToForgotPasswordPageCommand { get; }
 
 
-        public LoginViewModel()
+        public LoginViewModel(IDialogService dialogService)
         {
 
             LoginCommand = new Command(OnLoginClicked);
             TogglePasswordVisibilityCommand = new Command(TogglePasswordVisibility);
             GoToRegisterPageCommand = new Command(OnRegisterClicked);
             GoToForgotPasswordPageCommand = new Command(OnForgotPasswordClicked);
+
+            _dialogService = dialogService;
         }
 
         private async void OnLoginClicked()
