@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using Xamarin.Forms;
+using Xamarin.Forms.PancakeView;
 using Xamarin.Forms.Xaml;
 
 namespace Hobby_Hub.Views
@@ -48,5 +49,28 @@ namespace Hobby_Hub.Views
             //    var categories = await CategoryContext.GetCategoriesAsync();
             //    ((CollectionView)Content).ItemsSource = categories;
         }
+
+        private void OnInterestTapped(object sender, EventArgs e)
+        {
+            var view = sender as PancakeView;
+            if (view != null)
+            {
+                // Toggle the background and text color
+                var label = view.Content as Label;
+                if (view.BackgroundColor == Color.White)
+                {
+                    view.BackgroundColor = Color.Black;
+                    if (label != null)
+                        label.TextColor = Color.White;
+                }
+                else
+                {
+                    view.BackgroundColor = Color.White;
+                    if (label != null)
+                        label.TextColor = Color.Black;
+                }
+            }
+        }
+
     }
 }

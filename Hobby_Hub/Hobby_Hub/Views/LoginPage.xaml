@@ -143,7 +143,7 @@
 
             <!-- Forgot password button -->
             <Button Text="Забыли пароль?"
-                    Command="{Binding}"
+                    Command="{Binding GoToForgotPasswordPageCommand}"
                     HorizontalOptions="FillAndExpand"
                     BackgroundColor="Transparent"
                     Margin="0,10,0,0"/>

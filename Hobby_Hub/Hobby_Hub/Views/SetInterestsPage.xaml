@@ -61,25 +61,29 @@
                     </StackLayout>
                 </Frame>
             </StackLayout>
-
             <!-- Список интересов -->
             <CollectionView Grid.Row="1" ItemsSource="{Binding Categories}" Margin="0">
                 <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <StackLayout Spacing="0" Padding="0">
+                        <StackLayout Spacing="10" Padding="0" >
                             <!-- Категория -->
-                            <Label Text="{Binding CategoryName}" FontAttributes="Bold" TextColor="White" Margin="0" Padding="0" FontSize="36"/>
+                            <Label Text="{Binding CategoryName}" FontAttributes="Bold" TextColor="White" Margin="0" Padding="0" FontSize="35"  />
                             <!-- Интересы -->
-                            <CollectionView ItemsSource="{Binding Interests}" SelectionMode="Multiple" SelectedItems="{Binding SelectedInterests}" SelectionChangedCommand="{Binding BindingContext.InterestSelectedCommand, Source={x:Reference Name=ContentPage}}" Margin="0">
+                            <CollectionView ItemsSource="{Binding Interests}" SelectionMode="Multiple" SelectedItems="{Binding SelectedInterests}" SelectionChangedCommand="{Binding BindingContext.InterestSelectedCommand, Source={x:Reference Name=ContentPage}}" Margin="0,0,0,0">
                                 <CollectionView.ItemsLayout>
-                                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+                                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
                                 </CollectionView.ItemsLayout>
                                 <CollectionView.ItemTemplate>
                                     <DataTemplate>
-                                        <Label Text="{Binding InterestName}" TextColor="White" Margin="20,0,0,0" Padding="0" FontSize="18"/>
+                                        <pancake:PancakeView CornerRadius="20" BackgroundColor="White" Margin="10,5" Padding="10">
+                                            <pancake:PancakeView.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnInterestTapped" />
+                                            </pancake:PancakeView.GestureRecognizers>
+                                            <Label Text="{Binding InterestName}" TextColor="Black" FontSize="18"/>
+                                        </pancake:PancakeView>
                                     </DataTemplate>
                                 </CollectionView.ItemTemplate>
                             </CollectionView>
@@ -87,7 +91,6 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
-
 
             <!-- Сообщение об ошибке -->
             <Frame Grid.Row="2" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">

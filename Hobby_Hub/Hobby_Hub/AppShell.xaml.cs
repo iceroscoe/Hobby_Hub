@@ -15,6 +15,8 @@ namespace Hobby_Hub
 
             Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
 
+            Routing.RegisterRoute(nameof(ForgotPasswordPage), typeof(ForgotPasswordPage));
+
             Routing.RegisterRoute(nameof(SetGenderPage), typeof(SetGenderPage));
 
             Routing.RegisterRoute(nameof(SetInterestsPage), typeof(SetInterestsPage));

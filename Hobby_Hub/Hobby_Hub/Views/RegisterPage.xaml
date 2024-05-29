@@ -18,7 +18,7 @@
             <serv:PasswordVisibilityImageConverter x:Key="PasswordVisibilityImageConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
-    
+
     <ContentPage.Content>
         <StackLayout Padding="10"
                      VerticalOptions="Start"
@@ -207,7 +207,7 @@
                     <Label Text="{Binding ValidationMessage}" HorizontalOptions="Center" TextColor="White" />
                 </StackLayout>
             </Frame>
-            
+
             <!-- Register button -->
             <Button Text="Зарегистрироваться"
                     Command="{Binding RegisterCommand}"

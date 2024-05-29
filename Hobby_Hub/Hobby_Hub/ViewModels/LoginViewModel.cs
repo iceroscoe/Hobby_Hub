@@ -53,12 +53,16 @@ namespace Hobby_Hub.ViewModels
         public ICommand TogglePasswordVisibilityCommand { get; private set; }
         public ICommand GoToRegisterPageCommand { get; }
 
+        public ICommand GoToForgotPasswordPageCommand { get; }
+
+
         public LoginViewModel()
         {
 
             LoginCommand = new Command(OnLoginClicked);
             TogglePasswordVisibilityCommand = new Command(TogglePasswordVisibility);
             GoToRegisterPageCommand = new Command(OnRegisterClicked);
+            GoToForgotPasswordPageCommand = new Command(OnForgotPasswordClicked);
         }
 
         private async void OnLoginClicked()
@@ -123,6 +127,11 @@ namespace Hobby_Hub.ViewModels
         private async void OnRegisterClicked()
         {
             await Shell.Current.GoToAsync("RegisterPage");
+        }
+
+        private async void OnForgotPasswordClicked()
+        {
+            await Shell.Current.GoToAsync("ForgotPasswordPage");
         }
     }
 }
