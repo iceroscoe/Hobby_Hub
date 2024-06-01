@@ -176,7 +176,7 @@ namespace Hobby_Hub.ViewModels
                         }
                         break;
 
-                    case "SetCityPage":
+                    case "SetBioPage":
                         if (Gender == null)
                         {
                             throw DataValidationException.NullGender();
@@ -184,20 +184,8 @@ namespace Hobby_Hub.ViewModels
                         else
                         {
                             IsInvalidData = false;
-                            await Shell.Current.GoToAsync("SetCityPage");
-                        }
-                        break;
-
-                    case "SetBioPage":
-                        //if (City == null)
-                        //{
-                        //    throw DataValidationException.NullCity();
-                        //}
-                        //else
-                        //{
-                            IsInvalidData = false;
                             await Shell.Current.GoToAsync("SetBioPage");
-                        //}
+                        }
                         break;
 
                     case "SetPhotoPage":

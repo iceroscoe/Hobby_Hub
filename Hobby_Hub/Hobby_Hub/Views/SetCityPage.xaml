@@ -5,12 +5,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
              x:Class="Hobby_Hub.Views.SetCityPage"
-             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
-             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
-             x:DataType="vm:SetProfileInfoViewModel">
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView">
 
     <ContentPage.Content>
         <StackLayout VerticalOptions="Start"
@@ -31,8 +29,8 @@
                                  Padding="5"
                                  HorizontalOptions="FillAndExpand">
                 <Picker Title="Город"
-                        ItemsSource="{Binding}"
-                        SelectedItem="{Binding}">
+                        ItemsSource="{Binding Cities}"
+                        SelectedItem="{Binding SelectedCity}">
                     <Picker.TitleColor>
                         <OnPlatform x:TypeArguments="Color"
                                     iOS="Black"
@@ -56,8 +54,7 @@
 
             <!-- Confirm button -->
             <Button Text="Далее"
-                    Command="{Binding GoToPageCommand}"
-                    CommandParameter="SetBioPage"
+                    Command=""
                     BackgroundColor="Black"
                     TextColor="White"
                     WidthRequest="200"

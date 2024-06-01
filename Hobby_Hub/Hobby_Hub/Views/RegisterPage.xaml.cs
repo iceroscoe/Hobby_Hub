@@ -19,7 +19,7 @@ namespace Hobby_Hub.Views
             InitializeComponent();
             Shell.SetFlyoutBehavior(this, FlyoutBehavior.Disabled);
 
-            this.BindingContext = new RegisterViewModel(DependencyService.Get<IDialogService>());
+            this.BindingContext = new RegisterViewModel();
 
         }
 
