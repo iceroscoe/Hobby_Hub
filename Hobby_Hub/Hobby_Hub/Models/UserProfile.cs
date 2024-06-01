@@ -17,28 +17,28 @@ namespace Hobby_Hub.Models
         public string LastName { get; set; }
         public int Age { get; set; }
         public string Gender { get; set; }
-        public string City { get; set; }
+        public int CityId { get; set; }
         public string Bio { get; set; }
         public string Image { get; set; }
 
-        private UserProfile(int profileId, string name, int age, string gender, string lastName = null, string city = null, string bio = null, string image = null)
+        private UserProfile(int profileId, string name, int age, string gender, string lastName = null, int cityid = 0, string bio = null, string image = null)
         {
             UserProfileId = profileId;
             Name = name;
             LastName = lastName;
             Age = age;
             Gender = gender;
-            City = city;
+            CityId = cityid;
             Bio = bio;
             Image = image;
         }
 
-        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, string lastName = null, string city = null, string bio = null, string image = null)
+        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, string lastName = null, int cityid = 0, string bio = null, string image = null)
         {
-            var query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, city, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', '{city}', '{image}')";
+            var query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, cityid, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', '{cityid}', '{image}')";
             await _connector.ExecuteNonQueryAsync(query);
 
-            return new UserProfile(profileId, name, age, gender, lastName, city, bio, image);
+            return new UserProfile(profileId, name, age, gender, lastName, cityid, bio, image);
         }
 
         public static async Task<UserProfile> GetProfileById(int profileId)
@@ -53,11 +53,11 @@ namespace Hobby_Hub.Models
                 string lastName = result.GetString(2);
                 int age = result.GetInt32(3);
                 string gender = result.GetString(4);
-                string city = result.GetString(5);
-                string bio = result.GetString(6);
-                string image = result.GetString(7);
+                int cityid = result.GetInt32(7);
+                string bio = result.GetString(5);
+                string image = result.GetString(6);
 
-                return new UserProfile(profileId, name, age, gender, lastName, city, bio, image);
+                return new UserProfile(profileId, name, age, gender, lastName, cityid, bio, image);
             }
             else
             {
@@ -67,7 +67,7 @@ namespace Hobby_Hub.Models
 
         public async Task<bool> SaveUserProfile()
         {
-            var query = $"UPDATE user_profiles SET name = '{Name}', lastName = '{LastName}', age = '{Age}', gender = '{Gender}', bio = '{Bio}', city = '{City}', 'image = '{Image}' WHERE name = '{Name}' AND lastName = '{LastName}'";
+            var query = $"UPDATE user_profiles SET name = '{Name}', lastName = '{LastName}', age = '{Age}', gender = '{Gender}', bio = '{Bio}', cityid = '{CityId}', 'image = '{Image}' WHERE name = '{Name}' AND lastName = '{LastName}'";
             int rowsAffected = await _connector.ExecuteNonQueryAsync(query);
             return rowsAffected > 0;
         }

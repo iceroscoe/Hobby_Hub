@@ -15,12 +15,13 @@ namespace Hobby_Hub.Models
 		{
 			var categories = new ObservableCollection<Category>();
 
-			string categoryQuery = "SELECT categoryid, categoryname FROM Category";
+			string categoryQuery = "SELECT categoryid, categoryname FROM Category ORDER BY categoryname ASC";
 			string interestQuery = @"
 				SELECT ic.categoryid, i.interestid, i.interestname
 				FROM InterestCategory ic
 				INNER JOIN Interests i ON ic.interestid = i.interestid
-				WHERE ic.categoryid = @CategoryId";
+				WHERE ic.categoryid = @CategoryId
+				ORDER BY interestname ASC";
 
 			using (var connection = new NpgsqlConnection(connectionString))
 			{
