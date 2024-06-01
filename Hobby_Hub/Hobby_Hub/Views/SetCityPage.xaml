@@ -54,7 +54,7 @@
 
             <!-- Confirm button -->
             <Button Text="Далее"
-                    Command=""
+                    Command="{Binding}"
                     BackgroundColor="Black"
                     TextColor="White"
                     WidthRequest="200"
