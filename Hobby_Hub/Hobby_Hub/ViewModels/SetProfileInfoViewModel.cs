@@ -7,11 +7,13 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Xamarin.Essentials;
 using Xamarin.Forms;
+using Xamarin.Forms.PancakeView;
 using static System.Net.WebRequestMethods;
 
 namespace Hobby_Hub.ViewModels
@@ -116,11 +118,20 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _validationMessage, value);
         }
 
+        private ObservableCollection<Interest> _selectedInterests = new ObservableCollection<Interest>();
+
+        public ObservableCollection<Interest> SelectedInterests
+        {
+            get => _selectedInterests;
+            set => SetProperty(ref _selectedInterests, value);
+        }
+
         public ICommand GoToPageCommand { get; }
         public ICommand SetMaleGenderCommand { get; }
         public ICommand SetFemaleGenderCommand { get; }
         public ICommand SetOrСhangePhotoCommand { get; }
         public ICommand DeletePhotoCommand { get; }
+        public ICommand SelectInterestCommand { get; }
 
         public SetProfileInfoViewModel()
         {
@@ -260,5 +271,6 @@ namespace Hobby_Hub.ViewModels
             Photo = null;
         }
 
+        
     }
 }

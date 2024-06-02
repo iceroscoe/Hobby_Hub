@@ -19,7 +19,7 @@
     </Shell.Resources>
 
     <ShellItem>
-        <ShellContent ContentTemplate="{DataTemplate views:SetInterestsPage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:SetCityPage}" />
     </ShellItem>
 
     <!-- Другие элементы меню -->

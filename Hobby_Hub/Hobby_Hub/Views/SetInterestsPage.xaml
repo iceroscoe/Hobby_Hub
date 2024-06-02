@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              x:Class="Hobby_Hub.Views.SetInterestsPage"
              xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             xmlns:serv="clr-namespace:Hobby_Hub.Services"
              xmlns:ml="clr-namespace:Hobby_Hub.Models"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
@@ -28,6 +29,7 @@
                 </VisualStateGroupList>
             </Setter>
         </Style>
+       
     </ContentPage.Resources>
 
     <ContentPage.BindingContext>
@@ -69,30 +71,32 @@
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <StackLayout Spacing="10" Padding="0" >
-                            <!-- Категория -->
-                            <Label Text="{Binding CategoryName}" FontAttributes="Bold" TextColor="White" Padding="0" FontSize="35"  />
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Категории -->
+                            <Label Text="{Binding CategoryName}" FontAttributes="Bold" TextColor="White" Margin="0,20,0,0" Padding="0" FontSize="35" Grid.Row="0" />
+
                             <!-- Интересы -->
-                            <CollectionView ItemsSource="{Binding Interests}" SelectionMode="Multiple" SelectedItems="{Binding SelectedInterests}" SelectionChangedCommand="{Binding BindingContext.InterestSelectedCommand, Source={x:Reference Name=ContentPage}}" Margin="0,0,0,0">
-                                <CollectionView.ItemsLayout>
-                                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
-                                </CollectionView.ItemsLayout>
-                                <CollectionView.ItemTemplate>
+                            <StackLayout Grid.Row="1" BindableLayout.ItemsSource="{Binding Interests}">
+                                <BindableLayout.ItemTemplate>
                                     <DataTemplate>
-                                        <pancake:PancakeView CornerRadius="20" BackgroundColor="White" Margin="10,10" Padding="15">
+                                        <pancake:PancakeView CornerRadius="10" BackgroundColor="White" Margin="0,0,0,0" Padding="10,7,0,7">
                                             <pancake:PancakeView.GestureRecognizers>
-                                                <TapGestureRecognizer Tapped="OnInterestTapped" />
+                                                <TapGestureRecognizer Tapped="OnInterestTapped"/>
                                             </pancake:PancakeView.GestureRecognizers>
-                                            <Label Text="{Binding InterestName}" TextColor="Black" FontSize="18" Margin="0,0,0,-15"/>
+                                            <Label Text="{Binding InterestName}" TextColor="Black" FontSize="14" Margin="0,0,0,0" VerticalTextAlignment="Center"/>
                                         </pancake:PancakeView>
                                     </DataTemplate>
-                                </CollectionView.ItemTemplate>
-                            </CollectionView>
-                        </StackLayout>
+                                </BindableLayout.ItemTemplate>
+                            </StackLayout>
+                        </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
-
+            
             <!-- Сообщение об ошибке -->
             <Frame Grid.Row="2" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">
                 <StackLayout>
