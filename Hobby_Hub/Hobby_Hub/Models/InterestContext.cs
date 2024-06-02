@@ -45,5 +45,73 @@ namespace Hobby_Hub.Models
 
             return interests;
         }
+
+        public static async Task<Interest> GetInterestByName(string interestName)
+        {
+            string query = @"SELECT * FROM Interest WHERE interestname = @InterestName";
+            Interest interest = null;
+
+            using (var connection = new NpgsqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                using (var interestCmd = new NpgsqlCommand(query, connection))
+                {
+                    interestCmd.Parameters.AddWithValue("InterestName", interestName);
+
+                    using (var reader = await interestCmd.ExecuteReaderAsync())
+                    {
+                        interest = new Interest(
+                             reader.GetInt32(0),
+                             reader.GetString(1)
+                         );
+                    }
+                }
+            }
+            return interest;
+        }
+
+        public static async Task<ObservableCollection<Interest>> GetInterestsByNames(List<string> interestNames)
+        {
+            var interests = new ObservableCollection<Interest>();
+
+            if (interestNames == null || interestNames.Count == 0)
+            {
+                return interests;
+            }
+
+            var parameterNames = new List<string>();
+            for (int i = 0; i < interestNames.Count; i++)
+            {
+                parameterNames.Add($"@InterestName{i}");
+            }
+
+            string query = $"SELECT interestid, interestname FROM Interest WHERE interestname IN ({string.Join(", ", parameterNames)})";
+
+            using (var connection = new NpgsqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                using (var cmd = new NpgsqlCommand(query, connection))
+                {
+                    for (int i = 0; i < interestNames.Count; i++)
+                    {
+                        cmd.Parameters.AddWithValue($"InterestName{i}", interestNames[i]);
+                    }
+
+                    using (var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            interests.Add(new Interest(
+                                reader.GetInt32(0),
+                                reader.GetString(1)
+                            ));
+                        }
+                    }
+                }
+            }
+
+            return interests;
+        }
     }
 }
