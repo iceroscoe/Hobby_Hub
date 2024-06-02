@@ -49,9 +49,12 @@ namespace Hobby_Hub.Views
             //    var categories = await CategoryContext.GetCategoriesAsync();
             //    ((CollectionView)Content).ItemsSource = categories;
         }
+        int selectedInterest;
 
         private void OnInterestTapped(object sender, EventArgs e)
         {
+            
+
             var view = sender as PancakeView;
             if (view != null)
             {
@@ -59,12 +62,17 @@ namespace Hobby_Hub.Views
                 var label = view.Content as Label;
                 if (view.BackgroundColor == Color.White)
                 {
-                    view.BackgroundColor = Color.Black;
-                    if (label != null)
-                        label.TextColor = Color.White;
+                    if (selectedInterest < 5)
+                    {
+                        selectedInterest++;
+                        view.BackgroundColor = Color.Black;
+                        if (label != null)
+                            label.TextColor = Color.White;
+                    }
                 }
                 else
                 {
+                    selectedInterest--;
                     view.BackgroundColor = Color.White;
                     if (label != null)
                         label.TextColor = Color.Black;

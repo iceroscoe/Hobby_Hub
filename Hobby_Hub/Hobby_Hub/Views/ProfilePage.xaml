@@ -38,7 +38,7 @@
                         </StackLayout>
 
                         <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,5,0,0">
-                            <Label Text="{Binding CurrentUserProfile.City}" FontSize="15" TextColor="Black" />
+                            <Label Text="{Binding }" FontSize="15" TextColor="Black" />
                             <Label Text=", " FontSize="15" TextColor="Black" />
                             <Label Text="{Binding CurrentUserProfile.Age}" FontSize="15" TextColor="Black" />
                         </StackLayout>
