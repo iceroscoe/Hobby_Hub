@@ -48,7 +48,7 @@ namespace Hobby_Hub.Models
 
         public static async Task<Interest> GetInterestByName(string interestName)
         {
-            string query = @"SELECT * FROM Interests WHERE interestname = @InterestName";
+            string query = "SELECT interestid, interestname FROM Interests WHERE interestname = @InterestName";
             Interest interest = null;
 
             using (var connection = new NpgsqlConnection(connectionString))
@@ -61,13 +61,17 @@ namespace Hobby_Hub.Models
 
                     using (var reader = await interestCmd.ExecuteReaderAsync())
                     {
-                        interest = new Interest(
-                             reader.GetInt32(0),
-                             reader.GetString(1)
-                         );
+                        if (await reader.ReadAsync())
+                        {
+                            interest = new Interest(
+                                reader.GetInt32(0),
+                                reader.GetString(1)
+                            );
+                        }
                     }
                 }
             }
+
             return interest;
         }
 
