@@ -19,7 +19,7 @@ namespace Hobby_Hub.Models
             string interestQuery = @"
                 SELECT i.interestid, i.interestname
                 FROM ProfileInterest pi
-                INNER JOIN Interest i ON pi.interestid = i.interestid
+                INNER JOIN Interests i ON pi.interestid = i.interestid
                 WHERE pi.profileid = @ProfileId";
 
             using (var connection = new NpgsqlConnection(connectionString))
@@ -48,7 +48,7 @@ namespace Hobby_Hub.Models
 
         public static async Task<Interest> GetInterestByName(string interestName)
         {
-            string query = @"SELECT * FROM Interest WHERE interestname = @InterestName";
+            string query = @"SELECT * FROM Interests WHERE interestname = @InterestName";
             Interest interest = null;
 
             using (var connection = new NpgsqlConnection(connectionString))
@@ -86,7 +86,7 @@ namespace Hobby_Hub.Models
                 parameterNames.Add($"@InterestName{i}");
             }
 
-            string query = $"SELECT interestid, interestname FROM Interest WHERE interestname IN ({string.Join(", ", parameterNames)})";
+            string query = $"SELECT interestid, interestname FROM Interests WHERE interestname IN ({string.Join(", ", parameterNames)})";
 
             using (var connection = new NpgsqlConnection(connectionString))
             {
