@@ -133,7 +133,7 @@ namespace Hobby_Hub.ViewModels
         public ICommand SetOrСhangePhotoCommand { get; }
         public ICommand DeletePhotoCommand { get; }
         public ICommand SelectInterestCommand { get; }
-
+        public ICommand SelectCityCommand { get; }
         public SetProfileInfoViewModel()
         {
             MaleGenderButtonBackgroundColor = "White";
@@ -147,21 +147,7 @@ namespace Hobby_Hub.ViewModels
             SetOrСhangePhotoCommand = new Command(SetOrСhangePhoto);
             DeletePhotoCommand = new Command(DeletePhoto);
             SelectInterestCommand = new Command<string>(async (interestName) => await SelectInterest(interestName));
-
-            InitializeCategories();
-
-            InitializeCities();
-
-            SelectedInterests = new ObservableCollection<Interest>();
-
-        }
-        private async void InitializeCategories()
-        {
-            Categories = await CategoryContext.GetCategoriesAsync();
-        }
-        private async void InitializeCities()
-        {
-            Cities = await CityContext.GetCitiesAsync();
+            SelectCityCommand = new Command<string>(async (cityName) => await SelectCity(cityName));
         }
 
         public async Task GoToPage(string page)
@@ -199,11 +185,22 @@ namespace Hobby_Hub.ViewModels
                         break;
 
                     case "SetCityPage":
-
-                    case "SetBioPage":
                         if (Gender == null)
                         {
                             throw DataValidationException.NullGender();
+                        }
+                        else
+                        {
+                            IsInvalidData = false;
+                            Cities = await CityContext.GetCitiesAsync();
+                            await Shell.Current.GoToAsync("SetCityPage");
+                        }
+                        break;
+
+                    case "SetBioPage":
+                        if (SelectedCity == null)
+                        {
+                            throw DataValidationException.NullCity();
                         }
                         else
                         {
@@ -217,14 +214,15 @@ namespace Hobby_Hub.ViewModels
                         break;
 
                     case "SetInterestsPage":
-                        //Categories = await CategoryContext.GetCategoriesAsync();
+                        SelectedInterests = new ObservableCollection<Interest>();
+                        Categories = await CategoryContext.GetCategoriesAsync();
 
                         await Shell.Current.GoToAsync("SetInterestsPage");
                         break;
 
                     case "ProfilePage":
                         User currentUser = await CurrentUser.getInstance();
-                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, lastName: LastName, bio: Bio, image: Photo == null ? "https://cdn-icons-png.freepik.com/512/5987/5987424.png" : Photo));
+                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, SelectedCity.CityId, SelectedInterests ,lastName: LastName, bio: Bio, image: Photo == null ? "https://cdn-icons-png.freepik.com/512/5987/5987424.png" : Photo));
 
                         await Shell.Current.GoToAsync("ProfilePage");
                         break;
@@ -346,36 +344,42 @@ namespace Hobby_Hub.ViewModels
 
         public async Task SelectCity(string cityName)
         {
-            //City city = await CityContext.GetCityByName(cityName);
+            // Получить город по имени
+            City city = await CityContext.GetCityByName(cityName);
 
-            //if (SelectedCity == null)
-            //{
-            //    SelectedCity = city;
-            //    foreach(var c in Cities)
-            //    {
-            //        if(c.CityName == cityName)
-            //        {
-            //            c.ContainerBackgroundColor = Color.Black;
-            //            c.ContainerTextColor = Color.White;
-            //        }
-            //    }
-            //}
-            //else
-            //{
-            //    foreach(var c in Cities)
-            //    {
-            //        if(SelectedCity.CityName == cityName)
-            //        {
-            //            SelectedCity = null;
-
-            //            c.ContainerBackgroundColor = Color.White;
-            //            c.ContainerTextColor = Color.Black;
-            //            return;
-            //        }
-            //    }
-            //    IsInvalidData = true;
-            //    ValidationMessage = "Нельзя выбрать 2 и более городов\n";
-            //}
+            // Если SelectedCity пуст, установить его на выбранный город
+            if (SelectedCity == null)
+            {
+                SelectedCity = city;
+                // Установить цвета для выбранного города
+                foreach (var c in Cities)
+                {
+                    if (c.CityName == cityName)
+                    {
+                        c.ContainerBackgroundColor = Color.Black;
+                        c.ContainerTextColor = Color.White;
+                    }
+                }
+            }
+            else
+            {
+                // Если выбран уже другой город
+                if (SelectedCity.CityName != cityName)
+                {
+                    IsInvalidData = true;
+                    ValidationMessage = "Нельзя выбрать 2 и более городов\n";
+                }
+                else // Если нажат на уже выбранный город еще раз, сбросить выбор
+                {
+                    SelectedCity = null;
+                    // Восстановить цвета для всех городов
+                    foreach (var c in Cities)
+                    {
+                        c.ContainerBackgroundColor = Color.White;
+                        c.ContainerTextColor = Color.Black;
+                    }
+                }
+            }
         }
 
         private ObservableCollection<Category> _categories;
@@ -403,7 +407,7 @@ namespace Hobby_Hub.ViewModels
                     }
                     else if (currentPage is SetCityPage)
                     {
-
+                        FilterCities(_searchText);
                     }
                 }
             }

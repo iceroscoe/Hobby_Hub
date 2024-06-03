@@ -33,16 +33,17 @@ namespace Hobby_Hub.Models
             CityId = cityid;
             Bio = bio;
             Image = image;
+            Interests = interests;
         }
 
-        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, ObservableCollection<Interest> interests, string lastName = null, int cityid = 0, string bio = null, string image = null)
+        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, int cityid, ObservableCollection<Interest> interests, string lastName = null, string bio = null, string image = null)
         {
             var profile_query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, cityid, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', '{cityid}', '{image}')";
             await _connector.ExecuteNonQueryAsync(profile_query);
 
             for (int i = 0; i < interests.Count; i++)
             {
-                var profileInterest_query = $"INSERT INTO profileinterest (profileid, interestid) VALUES ('{profileId}', '{interests[i]}')";
+                var profileInterest_query = $"INSERT INTO profileinterest (profileid, interestid) VALUES ('{profileId}', '{interests[i].InterestId}')";
                 await _connector.ExecuteNonQueryAsync(profileInterest_query);
             }
 

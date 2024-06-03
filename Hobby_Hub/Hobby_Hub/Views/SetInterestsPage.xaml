@@ -11,7 +11,8 @@
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
              xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
-             x:Name="ContentPage">
+             x:Name="ContentPage"
+             >
 
     <ContentPage.Resources>
         <Style TargetType="Button">

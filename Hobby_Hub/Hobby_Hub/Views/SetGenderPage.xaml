@@ -73,7 +73,7 @@
             <!-- Кнопка "Далее" -->
             <Button Text="Далее"
                     Command="{Binding GoToPageCommand}"
-                    CommandParameter="SetBioPage"
+                    CommandParameter="SetCityPage"
                     BackgroundColor="Black"
                     TextColor="White"
                     HorizontalOptions="Center"
