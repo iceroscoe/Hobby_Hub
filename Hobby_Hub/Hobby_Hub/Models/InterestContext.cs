@@ -117,5 +117,37 @@ namespace Hobby_Hub.Models
 
             return interests;
         }
+
+        public static async Task<ObservableCollection<Interest>> GetProfileInterestsAsync(int profileId)
+        {
+            var interests = new ObservableCollection<Interest>();
+
+            string query = @"
+                SELECT i.interestid, i.interestname 
+                FROM profileinterest pi
+                INNER JOIN interests i ON pi.interestid = i.interestid
+                WHERE pi.profileid = @ProfileId";
+
+            using (var connection = new NpgsqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                using (var cmd = new NpgsqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("ProfileId", profileId);
+
+                    using (var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            interests.Add(new Interest(
+                                reader.GetInt32(0),
+                                reader.GetString(1)
+                            ));
+                        }
+                    }
+                }
+            }
+            return interests;
+        }
     }
 }
