@@ -32,8 +32,8 @@ namespace Hobby_Hub.ViewModels
                         await Shell.Current.GoToAsync("ChatPage");
                         break;
 
-                    case "ss":
-                        await Shell.Current.GoToAsync("");
+                    case "EventsPage":
+                        await Shell.Current.GoToAsync("EventsPage");
                         break;
 
                     case "ProfilePage":
