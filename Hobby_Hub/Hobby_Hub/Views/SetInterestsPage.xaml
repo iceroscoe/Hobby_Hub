@@ -57,8 +57,9 @@
                 <!-- Поисковая строка -->
                 <Frame BackgroundColor="White" CornerRadius="20" Padding="5,0">
                     <StackLayout Orientation="Horizontal">
-                        <Image Source="https://cdn-icons-png.flaticon.com/128/54/54481.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
-                        <Entry Placeholder="Напишите, что вас интересует" FontSize="14" TextColor="Black" VerticalOptions="Center" />
+                        <Image Source="https://cdn-icons-png.flaticon.com/128/54/54481.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" Margin="5,0,0,0" />
+                        <Entry Placeholder="Напишите, что вас интересует" FontSize="14" TextColor="Black" VerticalOptions="Center" WidthRequest="340"
+/>
                     </StackLayout>
                 </Frame>
             </StackLayout>

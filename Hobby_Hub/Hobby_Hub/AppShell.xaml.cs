@@ -37,6 +37,7 @@ namespace Hobby_Hub
 
             Routing.RegisterRoute(nameof(EventsPage), typeof(EventsPage));
 
+            Routing.RegisterRoute(nameof(SetCityPage), typeof(SetCityPage));
 
 
         }
