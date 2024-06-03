@@ -37,5 +37,34 @@ namespace Hobby_Hub.Models
             }
             return cities;
         }
+
+        public static async Task<City> GetCityByName(string cityName)
+        {
+            string query = "SELECT cityid, cityname FROM City WHERE cityname = @CityName";
+            City city = null;
+
+            using (var connection = new NpgsqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                using (var interestCmd = new NpgsqlCommand(query, connection))
+                {
+                    interestCmd.Parameters.AddWithValue("CityName", cityName);
+
+                    using (var reader = await interestCmd.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            city = new City(
+                                reader.GetInt32(0),
+                                reader.GetString(1)
+                            );
+                        }
+                    }
+                }
+            }
+
+            return city;
+        }
     }
 }

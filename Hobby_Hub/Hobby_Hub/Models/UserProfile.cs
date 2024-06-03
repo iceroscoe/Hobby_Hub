@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Transactions;
@@ -20,8 +21,9 @@ namespace Hobby_Hub.Models
         public int CityId { get; set; }
         public string Bio { get; set; }
         public string Image { get; set; }
+        public ObservableCollection<Interest> Interests { get; set; }
 
-        private UserProfile(int profileId, string name, int age, string gender, string lastName = null, int cityid = 0, string bio = null, string image = null)
+        private UserProfile(int profileId, string name, int age, string gender, ObservableCollection<Interest> interests, string lastName = null, int cityid = 0, string bio = null, string image = null)
         {
             UserProfileId = profileId;
             Name = name;
@@ -33,12 +35,18 @@ namespace Hobby_Hub.Models
             Image = image;
         }
 
-        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, string lastName = null, int cityid = 0, string bio = null, string image = null)
+        public static async Task<UserProfile> CreateUserProfile(int profileId, string name, int age, string gender, ObservableCollection<Interest> interests, string lastName = null, int cityid = 0, string bio = null, string image = null)
         {
-            var query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, cityid, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', '{cityid}', '{image}')";
-            await _connector.ExecuteNonQueryAsync(query);
+            var profile_query = $"INSERT INTO userprofile (profileId, name, lastName, age, gender, bio, cityid, image) VALUES ('{profileId}', '{name}', '{lastName}', '{age}', '{gender}', '{bio}', '{cityid}', '{image}')";
+            await _connector.ExecuteNonQueryAsync(profile_query);
 
-            return new UserProfile(profileId, name, age, gender, lastName, cityid, bio, image);
+            for (int i = 0; i < interests.Count; i++)
+            {
+                var profileInterest_query = $"INSERT INTO profileinterest (profileid, interestid) VALUES ('{profileId}', '{interests[i]}')";
+                await _connector.ExecuteNonQueryAsync(profileInterest_query);
+            }
+
+            return new UserProfile(profileId, name, age, gender, interests, lastName, cityid, bio, image);
         }
 
         public static async Task<UserProfile> GetProfileById(int profileId)
@@ -56,8 +64,9 @@ namespace Hobby_Hub.Models
                 int cityid = result.GetInt32(7);
                 string bio = result.GetString(5);
                 string image = result.GetString(6);
+                ObservableCollection<Interest> interests = await InterestContext.GetProfileInterestsAsync(profileId);
 
-                return new UserProfile(profileId, name, age, gender, lastName, cityid, bio, image);
+                return new UserProfile(profileId, name, age, gender, interests, lastName, cityid, bio, image);
             }
             else
             {
