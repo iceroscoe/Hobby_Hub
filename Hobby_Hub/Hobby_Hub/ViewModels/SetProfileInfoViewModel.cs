@@ -222,7 +222,7 @@ namespace Hobby_Hub.ViewModels
 
                     case "ProfilePage":
                         User currentUser = await CurrentUser.getInstance();
-                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, SelectedCity.CityId, SelectedInterests ,lastName: LastName, bio: Bio, image: Photo == null ? "https://cdn-icons-png.freepik.com/512/5987/5987424.png" : Photo));
+                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, SelectedCity, SelectedInterests ,lastName: LastName, bio: Bio, image: Photo == null ? "https://cdn-icons-png.freepik.com/512/5987/5987424.png" : Photo));
 
                         await Shell.Current.GoToAsync("ProfilePage");
                         break;

@@ -12,6 +12,7 @@ namespace Hobby_Hub.ViewModels
         public UserProfile CurrentUserProfile
         {
             get => _currentUserProfile;
+            set => SetProperty(ref _currentUserProfile, value);
         }
 
         public ProfileViewModel()
@@ -22,7 +23,7 @@ namespace Hobby_Hub.ViewModels
         private async void InitializeCurrentUser()
         {
             User currentUser = await CurrentUser.getInstance();
-            _currentUserProfile = currentUser.Profile;
+            CurrentUserProfile = currentUser.Profile;
         }
     }
 }
