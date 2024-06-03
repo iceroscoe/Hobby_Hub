@@ -5,10 +5,15 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
              x:Class="Hobby_Hub.Views.SetCityPage"
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
              xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView">
+
+    <ContentPage.BindingContext>
+        <vm:SetProfileInfoViewModel/>
+    </ContentPage.BindingContext>
 
     <ContentPage.Content>
         <Grid Padding="10" RowSpacing="0">
@@ -16,7 +21,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <!-- Поиск -->
-                <RowDefinition Height="630" />
+                <RowDefinition Height="620" />
                 <!-- Список интересов -->
                 <RowDefinition Height="Auto" />
                 <!-- Кнопка Далее -->
@@ -38,30 +43,35 @@
             </StackLayout>
 
             <!-- City selection -->
-            <CollectionView ItemsSource="{Binding Interests}" SelectionMode="Multiple" SelectedItems="{Binding SelectedInterests}" SelectionChangedCommand="{Binding BindingContext.InterestSelectedCommand, Source={x:Reference Name=ContentPage}}" Margin="0,0,0,0">
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Cities}" SelectionMode="Single" Margin="0,0,0,0">
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <pancake:PancakeView CornerRadius="20" BackgroundColor="White" Margin="10,10" Padding="15">
+                        <pancake:PancakeView CornerRadius="10" BackgroundColor="{Binding ContainerBackgroundColor}" Margin="0,0,0,0" Padding="10,7,0,7" IsVisible="{Binding IsVisible}">
                             <pancake:PancakeView.GestureRecognizers>
-                                <TapGestureRecognizer />
+                                <TapGestureRecognizer/>
                             </pancake:PancakeView.GestureRecognizers>
-                            <Label Text="{Binding InterestName}" TextColor="Black" FontSize="18" Margin="0,0,0,-15"/>
+                            <Label Text="{Binding CityName}" TextColor="{Binding ContainerTextColor}" FontSize="14" Margin="0,0,0,0" VerticalTextAlignment="Center"/>
                         </pancake:PancakeView>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
-    
-            <!-- Confirm button -->
-            <Button Grid.Row="3" Text="Далее"
-                    Command="{Binding}"
-                    BackgroundColor="Black"
-                    TextColor="White"
-                    WidthRequest="200"
-                    CornerRadius="20"
-                    HorizontalOptions="Center"/>
+
+            <!-- Кнопка Далее -->
+            <Button Grid.Row="2" Text="Далее"
+                Command="{Binding GoToPageCommand}"
+                CommandParameter="ProfilePage"
+                BackgroundColor="Black"
+                TextColor="White"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                WidthRequest="150"
+                HeightRequest="40"
+                CornerRadius="20"
+                Margin="0,10,0,10"
+                Padding="0" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>

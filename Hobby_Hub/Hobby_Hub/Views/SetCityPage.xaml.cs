@@ -15,6 +15,7 @@ namespace Hobby_Hub.Views
         public SetCityPage()
         {
             InitializeComponent();
+            Shell.SetFlyoutBehavior(this, FlyoutBehavior.Disabled);
         }
     }
 }

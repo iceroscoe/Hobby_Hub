@@ -20,6 +20,7 @@ namespace Hobby_Hub.ViewModels
 {
     public class SetProfileInfoViewModel : BaseViewModel
     {
+
         private string _name;
         public string Name
         {
@@ -48,11 +49,11 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _gender, value);
         }
 
-        private string _city;
-        public string City
+        private City _selectedCity;
+        public City SelectedCity
         {
-            get => _city;
-            set => SetProperty(ref _city, value);
+            get => _selectedCity;
+            set => SetProperty(ref _selectedCity, value);
         }
 
         private string _bio;
@@ -69,12 +70,20 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _photo, value);
         }
 
-        private ObservableCollection<Category> _categories;
-        public ObservableCollection<Category> Categories
+        private ObservableCollection<Interest> _selectedInterests;
+        public ObservableCollection<Interest> SelectedInterests
         {
-            get => _categories;
-            set => SetProperty(ref _categories, value);
+            get => _selectedInterests;
+            set => SetProperty(ref _selectedInterests, value);
         }
+
+        private ObservableCollection<City> _cities;
+        public ObservableCollection<City> Cities
+        {
+            get => _cities;
+            set => SetProperty(ref _cities, value);
+        }
+
 
         private string _maleGenderButtonBackgroundColor;
         public string MaleGenderButtonBackgroundColor
@@ -118,14 +127,6 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _validationMessage, value);
         }
 
-        private ObservableCollection<Interest> _selectedInterests = new ObservableCollection<Interest>();
-
-        public ObservableCollection<Interest> SelectedInterests
-        {
-            get => _selectedInterests;
-            set => SetProperty(ref _selectedInterests, value);
-        }
-
         public ICommand GoToPageCommand { get; }
         public ICommand SetMaleGenderCommand { get; }
         public ICommand SetFemaleGenderCommand { get; }
@@ -145,12 +146,22 @@ namespace Hobby_Hub.ViewModels
             SetFemaleGenderCommand = new Command(SetFemaleGender);
             SetOrСhangePhotoCommand = new Command(SetOrСhangePhoto);
             DeletePhotoCommand = new Command(DeletePhoto);
+            SelectInterestCommand = new Command<string>(async (interestName) => await SelectInterest(interestName));
 
-            InitializeCategory();
+            InitializeCategories();
+
+            InitializeCities();
+
+            SelectedInterests = new ObservableCollection<Interest>();
+
         }
-        private async void InitializeCategory()
+        private async void InitializeCategories()
         {
             Categories = await CategoryContext.GetCategoriesAsync();
+        }
+        private async void InitializeCities()
+        {
+            Cities = await CityContext.GetCitiesAsync();
         }
 
         public async Task GoToPage(string page)
@@ -186,6 +197,8 @@ namespace Hobby_Hub.ViewModels
                             await Shell.Current.GoToAsync("SetGenderPage");
                         }
                         break;
+
+                    case "SetCityPage":
 
                     case "SetBioPage":
                         if (Gender == null)
@@ -271,6 +284,188 @@ namespace Hobby_Hub.ViewModels
             Photo = null;
         }
 
-        
+        public async Task SelectInterest(string interestName)
+        {
+
+            Interest interest = await InterestContext.GetInterestByName(interestName);
+
+            bool containsInterest = false;
+            int selectedInterestIndex = -1;
+
+            for (int i = 0; i < SelectedInterests.Count; i++)
+            {
+                if (SelectedInterests[i].InterestName == interestName)
+                {
+                    containsInterest = true;
+                    selectedInterestIndex = i;
+                    break;
+                }
+            }
+
+            if (containsInterest)
+            {
+                SelectedInterests.RemoveAt(selectedInterestIndex);
+                foreach (var category in Categories)
+                {
+                    foreach (var i in category.Interests)
+                    {
+                        if (i.InterestName == interestName)
+                        {
+                            i.ContainerBackgroundColor = Color.White;
+                            i.ContainerTextColor = Color.Black;
+                        }
+                    }
+                }
+                IsInvalidData = false;
+            }
+            else
+            {
+                if (SelectedInterests.Count < 5)
+                {
+                    SelectedInterests.Add(interest);
+                    foreach (var category in Categories)
+                    {
+                        foreach (var i in category.Interests)
+                        {
+                            if (i.InterestName == interestName)
+                            {
+                                i.ContainerBackgroundColor = Color.Black;
+                                i.ContainerTextColor = Color.White;
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    IsInvalidData = true;
+                    ValidationMessage = "Нельзя выбрать больше пяти интересов\n";
+                }
+            }
+
+        }
+
+        public async Task SelectCity(string cityName)
+        {
+            //City city = await CityContext.GetCityByName(cityName);
+
+            //if (SelectedCity == null)
+            //{
+            //    SelectedCity = city;
+            //    foreach(var c in Cities)
+            //    {
+            //        if(c.CityName == cityName)
+            //        {
+            //            c.ContainerBackgroundColor = Color.Black;
+            //            c.ContainerTextColor = Color.White;
+            //        }
+            //    }
+            //}
+            //else
+            //{
+            //    foreach(var c in Cities)
+            //    {
+            //        if(SelectedCity.CityName == cityName)
+            //        {
+            //            SelectedCity = null;
+
+            //            c.ContainerBackgroundColor = Color.White;
+            //            c.ContainerTextColor = Color.Black;
+            //            return;
+            //        }
+            //    }
+            //    IsInvalidData = true;
+            //    ValidationMessage = "Нельзя выбрать 2 и более городов\n";
+            //}
+        }
+
+        private ObservableCollection<Category> _categories;
+        public ObservableCollection<Category> Categories
+        {
+            get => _categories;
+            set => SetProperty(ref _categories, value);
+        }
+
+        private string _searchText;
+        public string SearchText
+        {
+            get { return _searchText; }
+            set
+            {
+                if (_searchText != value)
+                {
+                    _searchText = value;
+                    OnPropertyChanged(nameof(SearchText));
+
+                    Page currentPage = Shell.Current.CurrentPage;
+                    if (currentPage is SetInterestsPage)
+                    {
+                        FilterInterests(_searchText);
+                    }
+                    else if (currentPage is SetCityPage)
+                    {
+
+                    }
+                }
+            }
+        }
+        public void FilterInterests(string searchText)
+        {
+            searchText = searchText.ToLower();
+
+            // Если строка поиска пуста, установите видимость для всех категорий и интересов
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                foreach (var category in Categories)
+                {
+                    category.IsVisible = true;
+                    foreach (var interest in category.Interests)
+                    {
+                        interest.IsVisible = true;
+                    }
+                }
+                return;
+            }
+
+            // Проходимся по каждой категории и интересам внутри нее
+            foreach (var category in Categories)
+            {
+                bool categoryVisible = false; // Флаг для определения видимости категории
+
+                foreach (var interest in category.Interests)
+                {
+                    // Фильтруем интересы в каждой категории
+                    bool isVisible = interest.InterestName.ToLower().StartsWith(searchText);
+                    interest.IsVisible = isVisible;
+
+                    if (isVisible) // Если хотя бы один интерес видим, устанавливаем флаг видимости категории
+                    {
+                        categoryVisible = true;
+                    }
+                }
+
+                // Устанавливаем видимость категории в зависимости от флага
+                category.IsVisible = categoryVisible;
+            }
+        }
+
+        public void FilterCities(string searchText)
+        {
+            searchText = searchText.ToLower();
+
+            // Если строка поиска пуста, установите видимость для всех категорий и интересов
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                foreach (var city in Cities)
+                {
+                    city.IsVisible = true;
+                }
+                return;
+            }
+
+            foreach (var city in Cities) 
+            { 
+                city.IsVisible = city.CityName.ToLower().StartsWith(searchText);
+            }
+        }
     }
 }
