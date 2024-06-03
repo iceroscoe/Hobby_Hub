@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Hobby_Hub.Views"
+             x:Class="Hobby_Hub.Views.EventsPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource CommonPageBackground}"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView" xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             >
+
+    <ContentPage.Content>
+        <RelativeLayout>
+            <!-- Header with Back and Search button -->
+            <Grid Padding="10" RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Y}"
+                  RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-60}"
+                  RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Padding="0,0,10,0" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <ImageButton Source="https://img.icons8.com/ios-filled/80/FFFFFF/back.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="0" VerticalOptions="Center" Margin="0,0,10,0" />
+                    <Label Text="События" FontSize="18" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Grid.Column="1" Margin="0,0,0,0"/>
+                </Grid>
+
+                <!-- City selector -->
+                <Frame BackgroundColor="White" CornerRadius="20" Padding="5" Margin="0,10,0,0" Grid.Row="1" HasShadow="False">
+                    <Picker Title="Укажите город" TextColor="Black" />
+                </Frame>
+
+                <!-- Events list -->
+                <CollectionView ItemsSource="{Binding Events}" Grid.Row="2" Margin="0,10,0,0">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <pancake:PancakeView CornerRadius="10" BackgroundColor="White" Margin="10,0">
+                                <StackLayout>
+                                    <!-- Event Image -->
+                                    <Image Source="фы" Aspect="AspectFill" HeightRequest="150"/>
+                                    <!-- Event Details -->
+                                    <StackLayout Orientation="Horizontal" Padding="10,5">
+                                        <Label Text="" FontSize="18" TextColor="Black" HorizontalOptions="StartAndExpand"/>
+                                        <StackLayout Orientation="Horizontal" HorizontalOptions="End">
+                                            <Image Source="" WidthRequest="30" HeightRequest="30" Margin="0,0,5,0"/>
+                                            <Label Text="ыыыыыы" FontSize="14" TextColor="Gray"/>
+                                        </StackLayout>
+                                    </StackLayout>
+                                    <!-- Subscribe Button -->
+                                    <Button Text="Подписаться +" BackgroundColor="Green" TextColor="White" CornerRadius="20" WidthRequest="150" HorizontalOptions="End" Margin="0,0,10,10"/>
+                                </StackLayout>
+                            </pancake:PancakeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+
+            <!-- Bottom Navigation Bar -->
+            <local:BottomNavigation
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-60}"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width}"
+                HeightRequest="60" />
+        </RelativeLayout>
+    </ContentPage.Content>
+</ContentPage>

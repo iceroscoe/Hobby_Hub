@@ -35,6 +35,9 @@ namespace Hobby_Hub
 
             Routing.RegisterRoute(nameof(ChatPage), typeof(ChatPage));
 
+            Routing.RegisterRoute(nameof(EventsPage), typeof(EventsPage));
+
+
 
         }
 
