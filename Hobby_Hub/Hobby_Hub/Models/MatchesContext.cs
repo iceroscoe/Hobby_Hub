@@ -29,10 +29,10 @@ namespace Hobby_Hub.Models
                         COUNT(CASE WHEN ic.CategoryId = cic.CategoryId THEN 1 END) AS CategoryMatches,
                         COUNT(*) AS TotalMatches
                     FROM UserProfile AS p
-                    JOIN ProfileInterest AS pi ON p.ProfileId = pi.ProfileId
-                    JOIN InterestCategory AS ic ON pi.InterestId = ic.InterestId
-                    JOIN CurrentUserProfile AS cpi ON pi.InterestId = cpi.InterestId
-                    JOIN CurrentUserProfile AS cic ON ic.CategoryId = cic.CategoryId
+                    LEFT JOIN ProfileInterest AS pi ON p.ProfileId = pi.ProfileId
+                    LEFT JOIN InterestCategory AS ic ON pi.InterestId = ic.InterestId
+                    LEFT JOIN CurrentUserProfile AS cpi ON pi.InterestId = cpi.InterestId
+                    LEFT JOIN CurrentUserProfile AS cic ON ic.CategoryId = cic.CategoryId
                     WHERE p.ProfileId != @ProfileId  -- Исключить текущий профиль из сравнения
                     GROUP BY p.ProfileId
                 )
@@ -50,10 +50,17 @@ namespace Hobby_Hub.Models
 
                     using (var reader = await cmd.ExecuteReaderAsync())
                     {
-                        while (await reader.ReadAsync())
+                        if(!reader.HasRows)
                         {
-                            UserProfile currProfile = await UserProfile.GetProfileById(reader.GetInt32(0));
-                            matches.Add(currProfile);
+                            return null;
+                        }
+                        else
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                UserProfile currProfile = await UserProfile.GetProfileById(reader.GetInt32(0));
+                                matches.Add(currProfile);
+                            }
                         }
                     }
                 }
