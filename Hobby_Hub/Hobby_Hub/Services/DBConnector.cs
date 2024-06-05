@@ -29,6 +29,23 @@ namespace Hobby_Hub.Models
                 }
         }
 
+        public async Task<int> ExecuteNonQueryAsync(string query, params NpgsqlParameter[] parameters)
+        {
+            using (var connection = new NpgsqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                using (var cmd = new NpgsqlCommand(query, connection))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+                    }
+                    return await cmd.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+
         // Метод для выполнения SQL-запросов, которые возвращают единственное значение
         public async Task<object> ExecuteScalarAsync(string query)
         {

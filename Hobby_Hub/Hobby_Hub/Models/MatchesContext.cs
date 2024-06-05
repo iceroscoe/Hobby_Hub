@@ -58,8 +58,7 @@ namespace Hobby_Hub.Models
                         {
                             while (await reader.ReadAsync())
                             {
-                                UserProfile currProfile = await UserProfile.GetProfileById(reader.GetInt32(0));
-                                matches.Add(currProfile);
+                                matches.Add(await UserProfile.GetProfileById(reader.GetInt32(0)));
                             }
                         }
                     }
