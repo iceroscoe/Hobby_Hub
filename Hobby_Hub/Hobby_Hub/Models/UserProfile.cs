@@ -82,7 +82,7 @@ namespace Hobby_Hub.Models
                 string lastName = result.GetString(2);
                 int age = result.GetInt32(3);
                 string gender = result.GetString(4);
-                int cityid = result.GetInt32(7);
+                int cityid = result.GetInt32(6);
                 string bio = result.GetString(5);
                 byte[] image = (byte[])result["image"];
                 ObservableCollection<Interest> interests = await InterestContext.GetProfileInterestsAsync(profileId);
