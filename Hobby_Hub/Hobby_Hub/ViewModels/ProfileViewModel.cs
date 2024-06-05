@@ -1,13 +1,22 @@
 ﻿using Hobby_Hub.Models;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using Xamarin.Forms;
 
 namespace Hobby_Hub.ViewModels
 {
     public class ProfileViewModel : BaseViewModel
     {
         UserProfile _currentUserProfile;
+
+        private ImageSource _photo;
+        public ImageSource Photo
+        {
+            get => _photo;
+            set => SetProperty(ref _photo, value);
+        }
 
         public UserProfile CurrentUserProfile
         {
@@ -24,6 +33,20 @@ namespace Hobby_Hub.ViewModels
         {
             User currentUser = await CurrentUser.getInstance();
             CurrentUserProfile = currentUser.Profile;
+            SetPhotoBytes(CurrentUserProfile.Image);
+
+        }
+
+        public void SetPhotoBytes(byte[] imageData)
+        {
+            if (imageData != null && imageData.Length > 0)
+            {
+                Photo = ImageSource.FromStream(() => new MemoryStream(imageData));
+            }
+            else
+            {
+                Photo = null;
+            }
         }
     }
 }
