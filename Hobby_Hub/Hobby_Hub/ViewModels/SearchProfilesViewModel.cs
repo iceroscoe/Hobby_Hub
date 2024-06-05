@@ -7,6 +7,8 @@ using System.Windows.Input;
 using System.Collections.ObjectModel;
 using Hobby_Hub.Models;
 using Xamarin.Essentials;
+using static Xamarin.Essentials.Permissions;
+using System.IO;
 
 namespace Hobby_Hub.ViewModels
 {
@@ -24,6 +26,13 @@ namespace Hobby_Hub.ViewModels
         {
             get => _currentMatch;
             set => SetProperty(ref _currentMatch, value);
+        }
+
+        private ImageSource _currentMatchPhoto;
+        public ImageSource CurrentMatchPhoto
+        {
+            get => _currentMatchPhoto;
+            set => SetProperty(ref _currentMatchPhoto, value);
         }
 
         private int _matchesCounter = 0;
@@ -47,6 +56,7 @@ namespace Hobby_Hub.ViewModels
             if (Matches.Count != 0 && Matches != null)
             {
                 CurrentMatch = Matches[MatchesCounter];
+                SetPhotoBytes(CurrentMatch.Image);
                 HaveMatches = true;
             }
         }
@@ -58,6 +68,19 @@ namespace Hobby_Hub.ViewModels
 
             Matches = await MatchesContext.GetMatchesAsync(currentUserProfile.UserProfileId);
 
+        }
+        public void SetPhotoBytes(byte[] imageData)
+        {
+            if (imageData != null && imageData.Length > 0)
+            {
+                // Преобразуем массив байтов в объект ImageSource
+                CurrentMatchPhoto = ImageSource.FromStream(() => new MemoryStream(imageData));
+            }
+            else
+            {
+                // Если массив байтов пустой или null, устанавливаем Photo в null
+                CurrentMatchPhoto = null;
+            }
         }
     }
 }
