@@ -7,11 +7,31 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="img\accept_button.png" />
+    <None Remove="img\chat_icon_black.png" />
+    <None Remove="img\chat_icon_white.png" />
+    <None Remove="img\events_icon_black.png" />
+    <None Remove="img\events_icon_white.png" />
+    <None Remove="img\profile_icon_black.png" />
+    <None Remove="img\profile_icon_white.png" />
+    <None Remove="img\reject_button.png" />
+    <None Remove="img\search_icon_black.png" />
+    <None Remove="img\search_icon_white.png" />
     <None Remove="splash_logo.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="splash_logo.png" />
+    <EmbeddedResource Include="img\accept_button.png" />
+    <EmbeddedResource Include="img\chat_icon_black.png" />
+    <EmbeddedResource Include="img\chat_icon_white.png" />
+    <EmbeddedResource Include="img\events_icon_black.png" />
+    <EmbeddedResource Include="img\events_icon_white.png" />
+    <EmbeddedResource Include="img\profile_icon_black.png" />
+    <EmbeddedResource Include="img\profile_icon_white.png" />
+    <EmbeddedResource Include="img\reject_button.png" />
+    <EmbeddedResource Include="img\search_icon_black.png" />
+    <EmbeddedResource Include="img\search_icon_white.png" />
+    <EmbeddedResource Include="img\splash_logo.png" />
   </ItemGroup>
 
   <ItemGroup>

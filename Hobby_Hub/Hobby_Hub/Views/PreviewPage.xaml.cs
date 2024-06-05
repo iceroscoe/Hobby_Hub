@@ -24,19 +24,19 @@ namespace Hobby_Hub.Views
         }
         private async Task AnimateLogoAndLabel()
         {
-            logoImage.Source = ImageSource.FromResource("Hobby_Hub.splash_logo.png");
+            logoImage.Source = ImageSource.FromResource("Hobby_Hub.img.splash_logo.png");
 
-            // Анимация для изображения
             await Task.WhenAll(
-              logoImage.FadeTo(1, 2000), // Проявление изображения
-              logoLabel.FadeTo(1, 2000)  // Проявление текста
+              logoImage.FadeTo(1, 2000), 
+              logoLabel.FadeTo(1, 2000) 
             );
             await Task.Delay(1000);
 
-            await logoImage.FadeTo(0.5, 1000);
-            await logoImage.FadeTo(1, 1000);
-            await logoImage.FadeTo(0.5, 1000);
-            await logoImage.FadeTo(1, 1000); 
+            for (int i = 0; i < 2; i++)
+            {
+                await logoImage.FadeTo(0.5, 1000);
+                await logoImage.FadeTo(1, 1000);
+            }
 
             await Task.Delay(2000);
             await Shell.Current.GoToAsync("LoginPage");

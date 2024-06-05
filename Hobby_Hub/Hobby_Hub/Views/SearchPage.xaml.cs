@@ -15,9 +15,12 @@ namespace Hobby_Hub.Views
 	{
 		public SearchPage ()
 		{
-			InitializeComponent ();
-            BindingContext = new SetProfileInfoViewModel();
+			InitializeComponent();
+			var acceptButton = this.FindByName<Button>("acceptButton");
+            var rejectButton = this.FindByName<Button>("rejectButton");
 
+            acceptButton.ImageSource = ImageSource.FromResource("Hobby_Hub.img.accept_button.png");
+            rejectButton.ImageSource = ImageSource.FromResource("Hobby_Hub.img.reject_button.png");
         }
     }
 }

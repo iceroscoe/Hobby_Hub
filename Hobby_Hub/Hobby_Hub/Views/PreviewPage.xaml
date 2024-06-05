@@ -9,8 +9,7 @@
     <ContentPage.Content>
         <StackLayout VerticalOptions="Center" HorizontalOptions="Center" >
             <!-- Изображение и текст будут здесь -->
-            <Image x:Name="logoImage" Source="embedded_image.png" WidthRequest="150" Opacity="0"/>
-
+            <Image x:Name="logoImage" WidthRequest="150" Opacity="0"/>
             <Label x:Name="logoLabel" Text="HobbyHub" FontSize="24" TextColor="White" Opacity="0" VerticalOptions="CenterAndExpand" HorizontalTextAlignment="Center"/>
         </StackLayout>
     </ContentPage.Content>
