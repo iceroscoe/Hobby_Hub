@@ -71,6 +71,13 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _photo, value);
         }
 
+        private ImageSource _previewPhoto;
+        public ImageSource PreviewPhoto
+        {
+            get => _previewPhoto;
+            set => SetProperty(ref _previewPhoto, value);
+        }
+
         private ObservableCollection<Interest> _selectedInterests;
         public ObservableCollection<Interest> SelectedInterests
         {
@@ -223,7 +230,7 @@ namespace Hobby_Hub.ViewModels
 
                     case "ProfilePage":
                         User currentUser = await CurrentUser.getInstance();
-                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, SelectedCity, SelectedInterests, lastName: LastName, bio: Bio, image: Photo == null ? "https://cdn-icons-png.freepik.com/512/5987/5987424.png" : Photo));
+                        await currentUser.BindProfileToUser(await UserProfile.CreateUserProfile(currentUser.UserId, Name, int.Parse(Age), Gender, SelectedCity, Photo, SelectedInterests, lastName: LastName, bio: Bio));
 
                         await Shell.Current.GoToAsync("ProfilePage");
                         break;
@@ -284,6 +291,21 @@ namespace Hobby_Hub.ViewModels
                     }
                 }
                 Photo = imageData;
+            }
+            SetPhotoBytes(Photo);
+        }
+
+        public void SetPhotoBytes(byte[] imageData)
+        {
+            if (imageData != null && imageData.Length > 0)
+            {
+                // Преобразуем массив байтов в объект ImageSource
+                PreviewPhoto = ImageSource.FromStream(() => new MemoryStream(imageData));
+            }
+            else
+            {
+                // Если массив байтов пустой или null, устанавливаем Photo в null
+                PreviewPhoto = null;
             }
         }
 
