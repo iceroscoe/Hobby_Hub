@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Hobby_Hub.Views.PreviewPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource CommonPageBackground}"
+>
+    <ContentPage.Content>
+        <StackLayout VerticalOptions="Center" HorizontalOptions="Center" >
+            <!-- Изображение и текст будут здесь -->
+            <Image x:Name="logoImage" Source="embedded_image.png" WidthRequest="150" Opacity="0"/>
+
+            <Label x:Name="logoLabel" Text="HobbyHub" FontSize="24" TextColor="White" Opacity="0" VerticalOptions="CenterAndExpand" HorizontalTextAlignment="Center"/>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -39,7 +39,7 @@ namespace Hobby_Hub
 
             Routing.RegisterRoute(nameof(SetCityPage), typeof(SetCityPage));
 
-
+            Routing.RegisterRoute(nameof(PreviewPage), typeof(PreviewPage));
         }
 
         private async void OnMenuItemClicked(object sender, EventArgs e)

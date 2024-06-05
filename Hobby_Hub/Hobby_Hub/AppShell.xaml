@@ -19,7 +19,7 @@
     </Shell.Resources>
 
     <ShellItem>
-        <ShellContent ContentTemplate="{DataTemplate views:LoginPage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:PreviewPage}" />
     </ShellItem>
 
     <!-- Другие элементы меню -->

@@ -12,11 +12,18 @@ namespace Hobby_Hub.ViewModels
 {
     internal class SearchProfilesViewModel : BaseViewModel
     {
-        private ObservableCollection<UserProfile> _userProfiles;
-        public ObservableCollection<UserProfile> UserProfiles
+        private ObservableCollection<UserProfile> _profiles;
+        public ObservableCollection<UserProfile> Profiles
         {
-            get => _userProfiles;
-            set => SetProperty(ref _userProfiles, value);
+            get => _profiles;
+            set => SetProperty(ref _profiles, value);
+        }
+
+        private UserProfile _currentProfile;
+        public UserProfile CurrentProfile
+        {
+            get => _currentProfile;
+            set => SetProperty(ref _currentProfile, value);
         }
 
         public SearchProfilesViewModel()
