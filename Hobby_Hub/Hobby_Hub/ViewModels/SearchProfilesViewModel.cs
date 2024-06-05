@@ -67,7 +67,7 @@ namespace Hobby_Hub.ViewModels
             UserProfile currentUserProfile = currentUser.Profile;
 
             Matches = await MatchesContext.GetMatchesAsync(currentUserProfile.UserProfileId);
-
+            
         }
         public void SetPhotoBytes(byte[] imageData)
         {
