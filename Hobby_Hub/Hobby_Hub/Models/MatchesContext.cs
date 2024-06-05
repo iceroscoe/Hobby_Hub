@@ -27,7 +27,7 @@ namespace Hobby_Hub.Models
                     SELECT p.ProfileId, 
                         COUNT(CASE WHEN pi.InterestId = cpi.InterestId THEN 1 END) AS DirectMatches,
                         COUNT(CASE WHEN ic.CategoryId = cic.CategoryId THEN 1 END) AS CategoryMatches,
-                        COUNT(*) AS TotalMatches
+                        COUNT(pi.InterestId) AS TotalMatches
                     FROM UserProfile AS p
                     LEFT JOIN ProfileInterest AS pi ON p.ProfileId = pi.ProfileId
                     LEFT JOIN InterestCategory AS ic ON pi.InterestId = ic.InterestId
@@ -50,7 +50,7 @@ namespace Hobby_Hub.Models
 
                     using (var reader = await cmd.ExecuteReaderAsync())
                     {
-                        if(!reader.HasRows)
+                        if (!reader.HasRows)
                         {
                             return null;
                         }
