@@ -1,0 +1,76 @@
+﻿using System;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+using Npgsql;
+
+namespace Hobby_Hub.Models
+{
+    public static class MessageContext
+    {
+        private static readonly DBConnector _connector = new DBConnector("Server=93.185.159.1;Port=5432;Database=hobbyhubdb;User Id=postgres;Password=gjRLqyoGsQYr;");
+
+        public static async Task<int> CreateMessageAsync(int senderId, string chatText, DateTime time)
+        {
+            var query = "INSERT INTO message (senderid, chattext, time) VALUES (@SenderId, @ChatText, @Time) RETURNING messageid";
+            var parameters = new NpgsqlParameter[]
+            {
+                new NpgsqlParameter("@SenderId", senderId),
+                new NpgsqlParameter("@ChatText", chatText),
+                new NpgsqlParameter("@Time", time)
+            };
+
+            var result = await _connector.ExecuteScalarAsync(query, parameters);
+            return Convert.ToInt32(result);
+        }
+
+        public static async Task<ObservableCollection<ChatMessage>> GetMessagesByChatIdAsync(int chatId)
+        {
+            var query = "SELECT messageid FROM chatmessage WHERE chatid = @ChatId";
+            var parameters = new NpgsqlParameter[]
+            {
+                new NpgsqlParameter("@ChatId", chatId)
+            };
+
+            var result = await _connector.ExecuteReaderAsync(query, parameters);
+
+            var messages = new ObservableCollection<ChatMessage>();
+
+            while (await result.ReadAsync())
+            {
+                int messageId = result.GetInt32(0);
+                var message = await GetMessageByIdAsync(messageId);
+                if (message != null)
+                {
+                    messages.Add(message);
+                }
+            }
+
+            return messages;
+        }
+
+        public static async Task<ChatMessage> GetMessageByIdAsync(int messageId)
+        {
+            var query = "SELECT * FROM message WHERE messageid = @MessageId";
+            var parameters = new NpgsqlParameter[]
+            {
+                new NpgsqlParameter("@MessageId", messageId)
+            };
+
+            var result = await _connector.ExecuteReaderAsync(query, parameters);
+
+            if (result.HasRows)
+            {
+                await result.ReadAsync();
+                int senderId = result.GetInt32(1);
+                string chatText = result.GetString(2);
+                DateTime time = result.GetDateTime(3);
+
+                return new ChatMessage(messageId, senderId, chatText, time);
+            }
+            else
+            {
+                return null;
+            }
+        }
+    }
+}
