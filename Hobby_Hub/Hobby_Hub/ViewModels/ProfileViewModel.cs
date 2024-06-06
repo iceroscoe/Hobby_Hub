@@ -57,7 +57,7 @@ namespace Hobby_Hub.ViewModels
 
         private async Task ShowProfileEditPopup()
         {
-            await PopupNavigation.Instance.PushAsync(new ProfileEditPage());
+            //await PopupNavigation.Instance.PushAsync(new ProfileEditPage());
         }
     }
 }
