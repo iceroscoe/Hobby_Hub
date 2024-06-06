@@ -61,8 +61,6 @@
                         <DataTemplate>
                             <ViewCell>
                                 <StackLayout Orientation="Horizontal" Padding="10,5">
-                                    
-
                                     <pancake:PancakeView HeightRequest="50" WidthRequest="50" CornerRadius="20" IsClippedToBounds="True" VerticalOptions="Center">
                                         <Image Source="{Binding ProfilePicture}" Aspect="AspectFill" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
                                     </pancake:PancakeView>

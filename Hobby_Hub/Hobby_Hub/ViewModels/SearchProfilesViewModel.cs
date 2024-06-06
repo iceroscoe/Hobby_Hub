@@ -49,10 +49,20 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _haveMatches, value);
         }
 
+        private UserProfile _currentUserProfile;
+        public UserProfile CurrentUserProfile
+        {
+            get => _currentUserProfile;
+            set => SetProperty(ref _currentUserProfile, value);
+        }
+
         public ICommand NextMatchCommand { get; }
+        public ICommand ApplyMatchCommand { get; }
+
         public SearchProfilesViewModel()
         {
             NextMatchCommand = new Command(NextMatch);
+            ApplyMatchCommand = new Command(ApplyMatch);
             HaveMatches = false;
             InitializeMatches();
         }
@@ -60,9 +70,9 @@ namespace Hobby_Hub.ViewModels
         private async void InitializeMatches()
         {
             User currentUser = await CurrentUser.getInstance();
-            UserProfile currentUserProfile = currentUser.Profile;
+            CurrentUserProfile = currentUser.Profile;
 
-            Matches = await MatchesContext.GetMatchesAsync(currentUserProfile.UserProfileId);
+            Matches = await MatchesContext.GetMatchesAsync(CurrentUserProfile.UserProfileId);
 
             if (Matches.Count != 0 && Matches != null)
             {
@@ -70,6 +80,11 @@ namespace Hobby_Hub.ViewModels
                 SetPhotoBytes(CurrentMatch.Image);
                 HaveMatches = true;
             }
+
+        }
+        private async void ApplyMatch()
+        {
+            await Chat.CreateChatAsync(new ObservableCollection<int>(){CurrentUserProfile.UserProfileId, CurrentMatch.UserProfileId});
 
         }
         private void NextMatch()

@@ -1,53 +1,39 @@
-﻿using System.Collections.ObjectModel;
+﻿using Hobby_Hub.Models;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace Hobby_Hub.ViewModels
 {
-    public class ChatViewModel : INotifyPropertyChanged
+    public class ChatViewModel : BaseViewModel
     {
-        public ObservableCollection<Chat> Chats { get; set; }
-        private bool isChatListEmpty;
+        private ObservableCollection<Chat> _chats;
+        public ObservableCollection<Chat> Chats
+        {
+            get => _chats;
+            set => SetProperty(ref _chats, value);
+        }
 
+        private bool _isChatListEmpty;
         public bool IsChatListEmpty
         {
-            get { return isChatListEmpty; }
-            set
-            {
-                isChatListEmpty = value;
-                OnPropertyChanged();
-            }
+            get => _isChatListEmpty;
+            set => SetProperty(ref _isChatListEmpty, value);
         }
 
         public ChatViewModel()
         {
-            Chats = new ObservableCollection<Chat>
-            {
-                new Chat
-                {
-                    UserName = "Алексей Иванов",
-                    LastMessage = "Привет, как дела?",
-                    LastMessageTime = "10:30",
-                    ProfilePicture = "https://avatars.mds.yandex.net/get-shedevrum/12365046/42de43b0cd0e11ee98f36a675b13996c/orig"
-                }
-            };
+            InitializeChats();
+        }
 
+        private async void InitializeChats()
+        {
+            User currentUser = await CurrentUser.getInstance();
+            UserProfile currentUserProfile = currentUser.Profile;
+
+            Chats = await Chat.GetChatsByProfileIdAsync(currentUserProfile.UserProfileId);
             IsChatListEmpty = Chats.Count == 0;
         }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 
-    public class Chat
-    {
-        public string UserName { get; set; }
-        public string LastMessage { get; set; }
-        public string LastMessageTime { get; set; }
-        public string ProfilePicture { get; set; }
-    }
 }
