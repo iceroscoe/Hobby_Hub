@@ -13,6 +13,7 @@ namespace Hobby_Hub.Models
         public ObservableCollection<int> Participants { get; set; }
         public ObservableCollection<ChatMessage> Messages { get; set; }
 
+        public DateTime LastMessageTime;
         private Chat(int chatId, ObservableCollection<int> participants)
         {
             ChatId = chatId;

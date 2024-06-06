@@ -85,6 +85,7 @@ namespace Hobby_Hub.ViewModels
         private async void ApplyMatch()
         {
             await Chat.CreateChatAsync(new ObservableCollection<int>(){CurrentUserProfile.UserProfileId, CurrentMatch.UserProfileId});
+            await Shell.Current.GoToAsync("MessagesPage");
 
         }
         private void NextMatch()
