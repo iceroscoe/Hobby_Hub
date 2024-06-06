@@ -4,12 +4,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
              xmlns:local="clr-namespace:Hobby_Hub.Views"
-             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView" x:DataType="vm:MessagesViewModel"
              x:Class="Hobby_Hub.Views.MessagesPage"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
-             x:DataType="vm:MessagesViewModel">
+             >
 
 
 
@@ -52,16 +52,12 @@
 
         <!-- Chat Area -->
         <ScrollView VerticalOptions="FillAndExpand">
-            <StackLayout Padding="10" VerticalOptions="EndAndExpand">
-                <BindableLayout.ItemsSource>
-                    <MultiBinding Converter="{StaticResource MessageColorConverter}">
-                        <Binding Path="Messages" />
-                        <Binding Path="CurrentUser" />
-                    </MultiBinding>
-                </BindableLayout.ItemsSource>
+            <StackLayout Padding="10" VerticalOptions="EndAndExpand" BindableLayout.ItemsSource="{Binding Messages}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate>
-                        <Label Text="{Binding MessageText}" TextColor="{Binding MessageColor}" />
+
+                        <Label Text="{Binding MessageText}" TextColor="Black" />
+
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </StackLayout>
@@ -78,7 +74,7 @@
 
             <Entry Placeholder="Сообщение" TextColor="Black" Grid.Column="0" Text="{Binding MessageText}" />
             <ImageButton Source="https://cdn-icons-png.flaticon.com/128/659/659774.png" WidthRequest="25" HeightRequest="25" Grid.Column="1" BackgroundColor="Transparent" Margin="5,0"/>
-            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/10322/10322482.png" WidthRequest="25" HeightRequest="25" Grid.Column="2" BackgroundColor="Transparent"/>
+            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/10322/10322482.png" WidthRequest="25" HeightRequest="25" Grid.Column="2" BackgroundColor="Transparent" Command="{Binding SendMessageCommand}"/>
         </Grid>
     </StackLayout>
 </ContentPage>

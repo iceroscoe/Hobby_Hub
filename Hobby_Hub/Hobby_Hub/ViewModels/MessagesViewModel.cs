@@ -39,12 +39,13 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _messageText, value);
         }
 
-        public ICommand SendMessageCommand;
+        public ICommand SendMessageCommand { get; }
         public MessagesViewModel(int chatId) 
         {
             SendMessageCommand = new Command(SendMessage);
             IdChat = chatId;
             InitializeCurrentChat();
+            Messages = new ObservableCollection<ChatMessage>();
             Messages = CurrentChat.Messages;
         }
             
@@ -58,7 +59,8 @@ namespace Hobby_Hub.ViewModels
             User currentUser = await CurrentUser.getInstance();
             CurrentUserProfile = currentUser.Profile;
 
-            ChatMessage newMessage = await MessageContext.SendMessageAsync(CurrentChat.ChatId, currentUserProfile.UserProfileId, MessageText);
+            ChatMessage newMessage = await MessageContext.SendMessageAsync(CurrentChat.ChatId, CurrentUserProfile.UserProfileId, MessageText);
+            Messages.Add(newMessage);
         }
     }
 

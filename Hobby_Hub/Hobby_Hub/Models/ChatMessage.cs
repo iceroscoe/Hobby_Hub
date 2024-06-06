@@ -1,8 +1,10 @@
-﻿using System;
+﻿using Hobby_Hub.ViewModels;
+using System;
+using System.Drawing;
 
 namespace Hobby_Hub.Models
 {
-    public class ChatMessage
+    public class ChatMessage : BaseViewModel
     {
         public int MessageId { get; set; }
         public int SenderId { get; set; }
@@ -22,6 +24,13 @@ namespace Hobby_Hub.Models
             SenderId = senderId;
             ChatText = chatText;
             Time = time;
+        }
+
+        private Color _messageColor;
+        public Color MessageColor
+        {
+            get => _messageColor;
+            set => SetProperty(ref _messageColor, value);
         }
     }
 }
