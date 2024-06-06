@@ -19,7 +19,7 @@
     </Shell.Resources>
 
     <ShellItem>
-        <ShellContent ContentTemplate="{DataTemplate views:MessagesPage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:ChatPage}" />
     </ShellItem>
 
     <!-- Другие элементы меню -->
