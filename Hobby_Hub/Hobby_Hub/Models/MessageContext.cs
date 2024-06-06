@@ -72,5 +72,28 @@ namespace Hobby_Hub.Models
                 return null;
             }
         }
+
+        public static async Task<ChatMessage> GetLastMessageAsync(int chatId)
+        {
+            var query = @"
+                SELECT m.messageid
+                FROM message AS m
+                JOIN chatmessage AS cm ON m.messageid = cm.messageid
+                WHERE cm.chatid = @ChatId
+                ORDER BY m.time DESC
+                LIMIT 1";
+            var parameters = new NpgsqlParameter[]
+            {
+                new NpgsqlParameter("@ChatId", chatId)
+            };
+
+            var result = await _connector.ExecuteScalarAsync(query, parameters);
+            if (result != null)
+            {
+                int messageId = Convert.ToInt32(result);
+                return await GetMessageByIdAsync(messageId);
+            }
+            return null;
+        }
     }
 }

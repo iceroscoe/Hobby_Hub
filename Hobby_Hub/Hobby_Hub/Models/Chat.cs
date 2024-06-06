@@ -21,23 +21,27 @@ namespace Hobby_Hub.Models
             Messages = new ObservableCollection<ChatMessage>();
         }
 
-        public static async Task<Chat> CreateChatAsync(ObservableCollection<int> profileIds)
+        public static async Task<Chat> CreateChatAsync(int profileId1, int profileId2)
         {
             var query = "INSERT INTO chat DEFAULT VALUES RETURNING chatid";
             var chatId = Convert.ToInt32(await _connector.ExecuteScalarAsync(query));
 
-            foreach (var profileId in profileIds)
+            var participantQuery = "INSERT INTO chat_participant (chatid, profileid) VALUES (@ChatId, @ProfileId)";
+            var parameters1 = new NpgsqlParameter[]
             {
-                var participantQuery = "INSERT INTO chat_participant (chatid, profileid) VALUES (@ChatId, @ProfileId)";
-                var parameters = new NpgsqlParameter[]
-                {
-                    new NpgsqlParameter("@ChatId", chatId),
-                    new NpgsqlParameter("@ProfileId", profileId)
-                };
-                await _connector.ExecuteNonQueryAsync(participantQuery, parameters);
-            }
+                new NpgsqlParameter("@ChatId", chatId),
+                new NpgsqlParameter("@ProfileId", profileId1)
+            };
+            var parameters2 = new NpgsqlParameter[]
+            {
+                new NpgsqlParameter("@ChatId", chatId),
+                new NpgsqlParameter("@ProfileId", profileId2)
+            };
+            await _connector.ExecuteNonQueryAsync(participantQuery, parameters1);
+            await _connector.ExecuteNonQueryAsync(participantQuery, parameters2);
 
-            return new Chat(chatId, profileIds);
+            var participants = new ObservableCollection<int> { profileId1, profileId2 };
+            return new Chat(chatId, participants);
         }
 
         public static async Task<Chat> GetChatByIdAsync(int chatId)
@@ -90,6 +94,29 @@ namespace Hobby_Hub.Models
             }
 
             return chats;
+        }
+
+        public static async Task<Chat> GetLastChatAsync(int profileId)
+        {
+            var query = @"
+                SELECT c.chatid
+                FROM chat AS c
+                JOIN chat_participant AS cp ON c.chatid = cp.chatid
+                WHERE cp.profileid = @ProfileId
+                ORDER BY c.chatid DESC
+                LIMIT 1";
+            var parameters = new NpgsqlParameter[]
+            {
+                new NpgsqlParameter("@ProfileId", profileId)
+            };
+
+            var result = await _connector.ExecuteScalarAsync(query, parameters);
+            if (result != null)
+            {
+                int chatId = Convert.ToInt32(result);
+                return await GetChatByIdAsync(chatId);
+            }
+            return null;
         }
     }
 }
