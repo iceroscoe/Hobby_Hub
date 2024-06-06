@@ -8,7 +8,9 @@
              x:Class="Hobby_Hub.Views.MessagesPage"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
-             Background="{StaticResource CommonPageBackground}">
+             Background="{StaticResource CommonPageBackground}"
+             x:DataType="vm:MessagesViewModel">
+
 
 
     <!-- Page Content -->
@@ -34,12 +36,15 @@
 
                 <!-- Profile picture -->
                 <pancake:PancakeView HeightRequest="50" WidthRequest="50" CornerRadius="25" IsClippedToBounds="True" Grid.Column="1" VerticalOptions="Center">
-                    <Image Source="https://avatars.mds.yandex.net/get-shedevrum/12365046/42de43b0cd0e11ee98f36a675b13996c/orig" Aspect="AspectFill" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
+                    <Image Source="{Binding CurrentChat.OtherUserProfileImage}" Aspect="AspectFill" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
                 </pancake:PancakeView>
 
                 <!-- Labels -->
                 <StackLayout Grid.Column="2" VerticalOptions="Center" Margin="0,0,0,5">
-                    <Label Text="Макс Максбетов" FontAttributes="Bold" TextColor="Black" />
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="StartAndExpand">
+                        <Label Text="{Binding CurrentChat.OtherUserProfile.Name}" FontSize="19" FontAttributes="Bold" TextColor="Black" />
+                        <Label Text="{Binding CurrentChat.OtherUserProfile.LastName}" FontSize="19" FontAttributes="Bold" TextColor="Black" />
+                    </StackLayout>
                     <Label Text="В сети" FontSize="Small" TextColor="Green" Margin="0,-10"/>
                 </StackLayout>
             </Grid>
@@ -47,20 +52,8 @@
 
         <!-- Chat Area -->
         <ScrollView VerticalOptions="FillAndExpand">
-            <StackLayout Padding="10" VerticalOptions="EndAndExpand">
+            <StackLayout Padding="10" VerticalOptions="EndAndExpand" BindableLayout.ItemsSource="{Binding Messages}">
                
-                <!-- Incoming Message -->
-                <Frame BackgroundColor="Purple" CornerRadius="10" Padding="10" Margin="0,0,40,5" HorizontalOptions="Start">
-                    <Label Text="Я посадил платину, чтобы забрать его синюю кепку" TextColor="White" />
-                </Frame>
-                <!-- Outgoing Message -->
-                <Frame BackgroundColor="LightSkyBlue" CornerRadius="10" Padding="10" Margin="40,0,0,5" HorizontalOptions="End">
-                    <Label Text="нееееееееееееееееееееееееееееееееееееееееееееееееееееет!" TextColor="White" />
-                </Frame>
-                <!-- Outgoing Message -->
-                <Frame BackgroundColor="LightSkyBlue" CornerRadius="10" Padding="10" Margin="40,0,0,5" HorizontalOptions="End">
-                    <Label Text="неееееееееееет!" TextColor="White" />
-                </Frame>
             </StackLayout>
         </ScrollView>
 
@@ -73,9 +66,9 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Entry Placeholder="Сообщение" TextColor="Black" Grid.Column="0" />
+            <Entry Placeholder="Сообщение" TextColor="Black" Grid.Column="0" Text="{Binding .}" />
             <ImageButton Source="https://cdn-icons-png.flaticon.com/128/659/659774.png" WidthRequest="25" HeightRequest="25" Grid.Column="1" BackgroundColor="Transparent" Margin="5,0"/>
-            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/10322/10322482.png" WidthRequest="25" HeightRequest="25" Grid.Column="2" BackgroundColor="Transparent"/>
+            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/10322/10322482.png" WidthRequest="25" HeightRequest="25" Grid.Column="2" BackgroundColor="Transparent" Command=""/>
         </Grid>
     </StackLayout>
 </ContentPage>

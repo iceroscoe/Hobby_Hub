@@ -1,26 +1,77 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Data;
+using System.IO;
 using System.Threading.Tasks;
+using Hobby_Hub.ViewModels;
 using Npgsql;
+using Xamarin.Forms;
 
 namespace Hobby_Hub.Models
 {
-    public class Chat
+    public class Chat : BaseViewModel
     {
         private static readonly DBConnector _connector = new DBConnector("Server=93.185.159.1;Port=5432;Database=hobbyhubdb;User Id=postgres;Password=gjRLqyoGsQYr;");
 
         public int ChatId { get; set; }
         public ObservableCollection<int> Participants { get; set; }
-        public ObservableCollection<ChatMessage> Messages { get; set; }
 
-        public DateTime LastMessageTime;
+        public ObservableCollection<ChatMessage> _messages;
+        public ObservableCollection<ChatMessage> Messages
+        {
+            get => _messages;
+            set => SetProperty(ref _messages, value);
+        }
+
+        private ChatMessage _lastMessage;
+        public ChatMessage LastMessage
+        {
+            get => _lastMessage;
+            set => SetProperty(ref _lastMessage, value);
+        }
+        private UserProfile _otherUserProfile;
+        public UserProfile OtherUserProfile
+        {
+            get => _otherUserProfile;
+            set => SetProperty(ref _otherUserProfile, value);
+        }
+        private ImageSource _otherUserProfileImage;
+        public ImageSource OtherUserProfileImage
+        {
+            get => _otherUserProfileImage;
+            set
+            {
+                if (_otherUserProfileImage != value)
+                {
+                    _otherUserProfileImage = value;
+                    OnPropertyChanged(nameof(OtherUserProfileImage));   
+                }
+            }
+        }
+
         private Chat(int chatId, ObservableCollection<int> participants)
         {
             ChatId = chatId;
             Participants = participants;
             Messages = new ObservableCollection<ChatMessage>();
+
+            SetLastMessage();
+            SetOtherUserProfile();
         }
 
+        private async void SetLastMessage()
+        {
+            LastMessage = await MessageContext.GetLastMessageAsync(ChatId);
+        }
+        private async void SetOtherUserProfile()
+        {
+            UserProfile userProfile1 = await UserProfile.GetProfileById(Participants[0]);
+            UserProfile userProfile2 = await UserProfile.GetProfileById(Participants[1]);
+            UserProfile currentUserProfile = (await CurrentUser.getInstance()).Profile;
+
+            OtherUserProfile = userProfile1.UserProfileId == currentUserProfile.UserProfileId ? userProfile2 : userProfile1;
+            OtherUserProfileImage = ImageSource.FromStream(() => new MemoryStream(OtherUserProfile.Image));
+        }
         public static async Task<Chat> CreateChatAsync(int profileId1, int profileId2)
         {
             var query = "INSERT INTO chat DEFAULT VALUES RETURNING chatid";

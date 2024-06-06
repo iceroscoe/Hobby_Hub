@@ -11,7 +11,7 @@
              Background="{StaticResource CommonPageBackground}">
 
     <ContentPage.BindingContext>
-        <vm:ChatViewModel />
+        <vm:ChatViewModel/>
     </ContentPage.BindingContext>
 
     <ContentPage.Resources>
@@ -60,22 +60,29 @@
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <ViewCell>
-                                <StackLayout Orientation="Horizontal" Padding="10,5">
+                                <StackLayout Orientation="Horizontal" Padding="10,5" HorizontalOptions="Start">
                                     <pancake:PancakeView HeightRequest="50" WidthRequest="50" CornerRadius="20" IsClippedToBounds="True" VerticalOptions="Center">
-                                        <Image Source="{Binding ProfilePicture}" Aspect="AspectFill" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
+                                        <Image Source="{Binding OtherUserProfileImage}" Aspect="AspectFill" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
                                     </pancake:PancakeView>
 
                                     <StackLayout Orientation="Vertical" VerticalOptions="Center" Margin="10,0,0,0">
-                                        <Label Text="{Binding UserName}" FontSize="16" TextColor="White"  FontAttributes="Bold"/>
-                                        <Label Text="{Binding LastMessage}" FontSize="14" TextColor="White" Margin="0,-5" />
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="{Binding OtherUserProfile.Name}" FontSize="16" TextColor="White"  FontAttributes="Bold"/>
+                                            <Label Text="{Binding OtherUserProfile.LastName}" FontSize="16" TextColor="White"  FontAttributes="Bold"/>
+                                        </StackLayout>
+                                        <Label Text="{Binding LastMessage.ChatText}" FontSize="14" TextColor="White" Margin="0,-5" />
                                     </StackLayout>
-                                    <Label Text="{Binding LastMessageTime}" FontSize="14" TextColor="White" HorizontalOptions="EndAndExpand" VerticalOptions="Center"/>
+                                    <Label Text="{Binding LastMessage.Time}" FontSize="14" TextColor="White" HorizontalOptions="EndAndExpand" VerticalOptions="Center"/>
+
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding BindingContext.GoToChatCommand, Source={x:Reference ChatList}}" CommandParameter="{Binding ChatId}" />
+                                    </StackLayout.GestureRecognizers>
                                 </StackLayout>
                             </ViewCell>
                         </DataTemplate>
                     </ListView.ItemTemplate>
                 </ListView>
-
+                
                 <!-- Section when no messages are available -->
                 <StackLayout Grid.Row="1" VerticalOptions="CenterAndExpand" HorizontalOptions="Center" IsVisible="{Binding IsChatListEmpty}">
                     <Image Source="https://img.icons8.com/ios/80/FFFFFF/messages-mac.png" WidthRequest="80" HeightRequest="80"/>

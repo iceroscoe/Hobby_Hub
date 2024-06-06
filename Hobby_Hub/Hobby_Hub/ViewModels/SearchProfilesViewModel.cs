@@ -9,6 +9,7 @@ using Hobby_Hub.Models;
 using Xamarin.Essentials;
 using static Xamarin.Essentials.Permissions;
 using System.IO;
+using Hobby_Hub.Views;
 
 namespace Hobby_Hub.ViewModels
 {
@@ -84,9 +85,19 @@ namespace Hobby_Hub.ViewModels
         }
         private async void ApplyMatch()
         {
-            await Chat.CreateChatAsync(new ObservableCollection<int>(){CurrentUserProfile.UserProfileId, CurrentMatch.UserProfileId});
-            await Shell.Current.GoToAsync("MessagesPage");
+            await Chat.CreateChatAsync(CurrentUserProfile.UserProfileId, CurrentMatch.UserProfileId);
 
+            MatchesCounter++;
+            if (Matches.Count > MatchesCounter)
+            {
+                CurrentMatch = Matches[MatchesCounter];
+                SetPhotoBytes(CurrentMatch.Image);
+
+            }
+            else
+            {
+                HaveMatches = false;
+            }
         }
         private void NextMatch()
         {
