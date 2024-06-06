@@ -16,10 +16,21 @@
     </ContentPage.BindingContext>
 
     <ContentPage.Content>
-            
+
         <StackLayout Spacing="40">
-    
-            <!-- Содержимое страницы -->
+            <StackLayout Padding="10">
+
+                <!-- Header with Search and Back button -->
+            <Grid Grid.Row="0" Padding="0,0,15,0" ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Label Text="Профиль" FontSize="18" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Grid.Column="0" Margin="24,0,0,0"/>
+            </Grid>
+                </StackLayout>
+
+                    <!-- Содержимое страницы -->
             <Frame BackgroundColor="White" CornerRadius="20" HasShadow="True" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" Padding="20" HeightRequest="500" WidthRequest="300">
                 <AbsoluteLayout>
                     <!-- Здесь будет размещаться содержимое страницы профиля -->
@@ -54,8 +65,8 @@
                             </BindableLayout.ItemsSource>
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
-                                    <pancake:PancakeView CornerRadius="10" BackgroundColor="Black" Margin="5" Padding="10,7,10,7" IsVisible="{Binding IsVisible}" >
-                                        <Label Text="{Binding InterestName}" TextColor="White" FontSize="14" Margin="0,0,0,0" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+                                    <pancake:PancakeView CornerRadius="7" BackgroundColor="Black" Margin="5" Padding="7,5,7,5" IsVisible="{Binding IsVisible}" >
+                                        <Label Text="{Binding InterestName}" FontAttributes="Bold" TextColor="White" FontSize="10" Margin="0,-2,0,0" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
                                     </pancake:PancakeView>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
@@ -70,7 +81,9 @@
                         </StackLayout>
                     </StackLayout>
                     <!-- Кнопка в правом верхнем углу -->
-                    <Image Source="https://cdn-icons-png.flaticon.com/512/650/650143.png"
+                    <ImageButton Source="https://cdn-icons-png.flaticon.com/512/650/650143.png"
+                                  Command="{Binding ShowProfileEditPopupCommand}"
+                                 BackgroundColor="Transparent"
                            HeightRequest="24"
                            WidthRequest="24"
                            AbsoluteLayout.LayoutFlags="PositionProportional"

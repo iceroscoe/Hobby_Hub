@@ -32,19 +32,19 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
+                <!-- Header with Search and Back button -->
                 <Grid Grid.Row="0" Padding="0,0,10,0" ColumnSpacing="10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
-
                     </Grid.ColumnDefinitions>
 
                     <ImageButton Source="https://img.icons8.com/ios-filled/80/FFFFFF/back.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="0" VerticalOptions="Center" Margin="0,0,10,0" />
                     <Label Text="Поиск" FontSize="18" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Grid.Column="1" Margin="0,0,0,0"/>
-                    <ImageButton Source="https://cdn-icons-png.flaticon.com/80/1159/1159641.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="2" VerticalOptions="Center" />
-
+                    <ImageButton Source="https://img.icons8.com/ios-filled/80/FFFFFF/filter--v1.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="2" VerticalOptions="Center" />
                 </Grid>
+
 
                 <Grid Grid.Row="1">
                     <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" Spacing="20" Padding="10">
