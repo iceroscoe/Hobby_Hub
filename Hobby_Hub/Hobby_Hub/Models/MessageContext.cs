@@ -9,7 +9,7 @@ namespace Hobby_Hub.Models
     {
         private static readonly DBConnector _connector = new DBConnector("Server=93.185.159.1;Port=5432;Database=hobbyhubdb;User Id=postgres;Password=gjRLqyoGsQYr;");
 
-        public static async Task<int> CreateMessageAsync(int senderId, string chatText, DateTime time)
+        public static async Task<ChatMessage> CreateMessageAsync(int senderId, string chatText, DateTime time)
         {
             var query = "INSERT INTO message (senderid, chattext, time) VALUES (@SenderId, @ChatText, @Time) RETURNING messageid";
             var parameters = new NpgsqlParameter[]
@@ -20,7 +20,9 @@ namespace Hobby_Hub.Models
             };
 
             var result = await _connector.ExecuteScalarAsync(query, parameters);
-            return Convert.ToInt32(result);
+            int messageId = Convert.ToInt32(result);
+
+            return new ChatMessage(messageId, senderId, chatText, time);
         }
 
         public static async Task<ObservableCollection<ChatMessage>> GetMessagesByChatIdAsync(int chatId)
@@ -96,11 +98,12 @@ namespace Hobby_Hub.Models
             return null;
         }
 
-        public static async Task SendMessageAsync(int chatId, int senderId, string chatText)
+        public static async Task<ChatMessage> SendMessageAsync(int chatId, int senderId, string chatText)
         {
             DateTime currentTime = DateTime.UtcNow;
 
-            int messageId = await CreateMessageAsync(senderId, chatText, currentTime);
+            var message = await CreateMessageAsync(senderId, chatText, currentTime);
+            int messageId = message.MessageId;
 
             var query = "INSERT INTO chatmessage (chatid, messageid) VALUES (@ChatId, @MessageId)";
             var parameters = new NpgsqlParameter[]
@@ -110,6 +113,8 @@ namespace Hobby_Hub.Models
             };
 
             await _connector.ExecuteNonQueryAsync(query, parameters);
+
+            return message;
         }
     }
 }
