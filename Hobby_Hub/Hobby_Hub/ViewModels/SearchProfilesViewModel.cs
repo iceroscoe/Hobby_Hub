@@ -49,26 +49,59 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _haveMatches, value);
         }
 
+        private UserProfile _currentUserProfile;
+        public UserProfile CurrentUserProfile
+        {
+            get => _currentUserProfile;
+            set => SetProperty(ref _currentUserProfile, value);
+        }
+
+        public ICommand NextMatchCommand { get; }
+        public ICommand ApplyMatchCommand { get; }
+
         public SearchProfilesViewModel()
         {
+            NextMatchCommand = new Command(NextMatch);
+            ApplyMatchCommand = new Command(ApplyMatch);
             HaveMatches = false;
             InitializeMatches();
+        }
+
+        private async void InitializeMatches()
+        {
+            User currentUser = await CurrentUser.getInstance();
+            CurrentUserProfile = currentUser.Profile;
+
+            Matches = await MatchesContext.GetMatchesAsync(CurrentUserProfile.UserProfileId);
+
             if (Matches.Count != 0 && Matches != null)
             {
                 CurrentMatch = Matches[MatchesCounter];
                 SetPhotoBytes(CurrentMatch.Image);
                 HaveMatches = true;
             }
-        }
 
-        private async void InitializeMatches()
+        }
+        private async void ApplyMatch()
         {
-            User currentUser = await CurrentUser.getInstance();
-            UserProfile currentUserProfile = currentUser.Profile;
+            await Chat.CreateChatAsync(new ObservableCollection<int>(){CurrentUserProfile.UserProfileId, CurrentMatch.UserProfileId});
 
-            Matches = await MatchesContext.GetMatchesAsync(currentUserProfile.UserProfileId);
-            
         }
+        private void NextMatch()
+        {
+            MatchesCounter++;
+            if (Matches.Count > MatchesCounter)
+            {
+                CurrentMatch = Matches[MatchesCounter];
+                SetPhotoBytes(CurrentMatch.Image);
+
+            }
+            else
+            {
+                HaveMatches = false;
+            }
+        }
+
         public void SetPhotoBytes(byte[] imageData)
         {
             if (imageData != null && imageData.Length > 0)

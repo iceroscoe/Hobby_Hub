@@ -68,15 +68,6 @@
                                    HorizontalOptions="Center" 
                                    HorizontalTextAlignment="Center" />
                         </StackLayout>
-                        <Button Text="Поиск"
-                                Command="{Binding GoToMatchesCommand}"
-                            BackgroundColor="Black"
-                            TextColor="White"
-                            HorizontalOptions="Center"
-                            WidthRequest="200"
-                            CornerRadius="20"
-                            Margin="0,20,0,0" />
-
                     </StackLayout>
                     <!-- Кнопка в правом верхнем углу -->
                     <Image Source="https://cdn-icons-png.flaticon.com/512/650/650143.png"

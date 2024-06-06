@@ -67,7 +67,7 @@
             </StackLayout>
 
             <!-- Список интересов -->
-            <CollectionView Grid.Row="1" ItemsSource="{Binding Categories}" Margin="0,0,0,10">
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Categories}" Margin="0,0,0,12">
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
                 </CollectionView.ItemsLayout>
@@ -113,6 +113,7 @@
                     BackgroundColor="Black"
                     TextColor="White"
                     HorizontalOptions="Center"
+                    HeightRequest="48"
                     WidthRequest="200"
                     CornerRadius="20"
                     Margin="0,0,0,0" />

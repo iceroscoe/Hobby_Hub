@@ -25,12 +25,8 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _currentUserProfile, value);
         }
 
-        public ICommand GoToMatchesCommand { get; }
-
         public ProfileViewModel()
         {
-            GoToMatchesCommand = new Command(GoToMatches);
-
             InitializeCurrentUser();
         }
 
@@ -41,11 +37,6 @@ namespace Hobby_Hub.ViewModels
             CurrentUserProfile = currentUser.Profile;
             SetPhotoBytes(CurrentUserProfile.Image);
 
-        }
-
-        private async void GoToMatches()
-        {
-            await Shell.Current.GoToAsync("SearchPage");
         }
         public void SetPhotoBytes(byte[] imageData)
         {

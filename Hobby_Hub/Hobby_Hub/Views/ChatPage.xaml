@@ -3,11 +3,16 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:d="http://xamarin.com/schemas/2014/forms/design"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             xmlns:local="clr-namespace:Hobby_Hub.Views" xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
              x:Class="Hobby_Hub.Views.ChatPage"
-             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels" xmlns:local="clr-namespace:Hobby_Hub.Views"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}">
+
+    <ContentPage.BindingContext>
+        <vm:ChatViewModel />
+    </ContentPage.BindingContext>
 
     <ContentPage.Resources>
         <Style TargetType="Button">
@@ -51,17 +56,18 @@
                 </Grid>
 
                 <!-- Chat list section -->
-                <ListView Grid.Row="1" x:Name="ChatList" ItemsSource="{Binding Chats}" SeparatorVisibility="Default" Margin="0,20,0,0">
+                <ListView SelectionMode="None" Grid.Row="1" x:Name="ChatList" ItemsSource="{Binding Chats}" SeparatorVisibility="Default" Margin="0,20,0,0" HasUnevenRows="True">
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <ViewCell>
                                 <StackLayout Orientation="Horizontal" Padding="10,5">
-                                    <Frame WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="Gray" VerticalOptions="Center">
-                                        <Image Source="{Binding ProfilePicture}" Aspect="AspectFill" />
-                                    </Frame>
+                                    <pancake:PancakeView HeightRequest="50" WidthRequest="50" CornerRadius="20" IsClippedToBounds="True" VerticalOptions="Center">
+                                        <Image Source="{Binding ProfilePicture}" Aspect="AspectFill" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
+                                    </pancake:PancakeView>
+
                                     <StackLayout Orientation="Vertical" VerticalOptions="Center" Margin="10,0,0,0">
-                                        <Label Text="{Binding UserName}" FontSize="16" TextColor="White" />
-                                        <Label Text="{Binding LastMessage}" FontSize="14" TextColor="White" />
+                                        <Label Text="{Binding UserName}" FontSize="16" TextColor="White"  FontAttributes="Bold"/>
+                                        <Label Text="{Binding LastMessage}" FontSize="14" TextColor="White" Margin="0,-5" />
                                     </StackLayout>
                                     <Label Text="{Binding LastMessageTime}" FontSize="14" TextColor="White" HorizontalOptions="EndAndExpand" VerticalOptions="Center"/>
                                 </StackLayout>

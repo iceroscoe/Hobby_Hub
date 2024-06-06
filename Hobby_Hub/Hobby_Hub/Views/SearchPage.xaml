@@ -8,7 +8,8 @@
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
-             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView">
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
+             >
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -35,10 +36,14 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+
                     </Grid.ColumnDefinitions>
 
                     <ImageButton Source="https://img.icons8.com/ios-filled/80/FFFFFF/back.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="0" VerticalOptions="Center" Margin="0,0,10,0" />
                     <Label Text="Поиск" FontSize="18" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Grid.Column="1" Margin="0,0,0,0"/>
+                    <ImageButton Source="https://cdn-icons-png.flaticon.com/80/1159/1159641.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="2" VerticalOptions="Center" />
+
                 </Grid>
 
                 <Grid Grid.Row="1">
@@ -51,7 +56,7 @@
                                BackgroundColor="Black" CornerRadius="20" HasShadow="True" Padding="0" HeightRequest="600" WidthRequest="350"
                                AbsoluteLayout.LayoutBounds="0.5,0.2,AutoSize,AutoSize"
                                AbsoluteLayout.LayoutFlags="PositionProportional"
-                               IsVisible="true"
+                               IsVisible="{Binding HaveMatches}"
                                >
                             <AbsoluteLayout >
                                 <!-- Фото -->
@@ -60,7 +65,9 @@
                                        VerticalOptions="FillAndExpand"
                                        HorizontalOptions="FillAndExpand"
                                        AbsoluteLayout.LayoutBounds="0,0,1,1"
-                                       AbsoluteLayout.LayoutFlags="All" />
+                                       AbsoluteLayout.LayoutFlags="All">
+
+                                </Image>
 
                                 <!-- Город -->
                                 <Label Text="{Binding CurrentMatch.ProfileCity.CityName}"
@@ -76,12 +83,13 @@
                                 <StackLayout VerticalOptions="End" HorizontalOptions="Start" Margin="10"
                                              AbsoluteLayout.LayoutBounds="0,1,AutoSize,AutoSize" AbsoluteLayout.LayoutFlags="PositionProportional">
                                     <StackLayout Orientation="Horizontal" Spacing="5">
-                                        <Label Text="{Binding CurrentMatch.Name}" FontSize="20" TextColor="White" FontAttributes="Bold" />
-                                        <Label Text="{Binding CurrentMatch.LastName}" FontSize="20" TextColor="White" FontAttributes="Bold" />
-                                        <Label Text="{Binding CurrentMatch.Age}" FontSize="20" TextColor="White" FontAttributes="Bold" />
+                                        <Label Text="{Binding CurrentMatch.Name}" FontSize="32" TextColor="White" FontAttributes="Bold"/>
+                                        <Label Text="{Binding CurrentMatch.LastName}" FontSize="32" TextColor="White" FontAttributes="Bold"/>
+                                        <Label Text="," FontSize="32" TextColor="White" FontAttributes="Bold" Margin="-5,0,0,0"/>
+                                        <Label Text="{Binding CurrentMatch.Age}" FontSize="32" TextColor="White" FontAttributes="Bold"/>
                                     </StackLayout>
 
-                                    <FlexLayout Direction="Row" JustifyContent="Center" AlignItems="Center" Wrap="Wrap">
+                                    <FlexLayout Direction="Row" JustifyContent="Start" AlignItems="Center" Wrap="Wrap">
                                         <BindableLayout.ItemsSource>
                                             <Binding Path="CurrentMatch.Interests" />
                                         </BindableLayout.ItemsSource>
@@ -98,14 +106,10 @@
                         </Frame>
 
                         <!-- Кнопки лайка и дизлайка -->
-                        <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Orientation="Horizontal" Spacing="50" Margin="0,0,0,40">
-                            <Frame CornerRadius="100" BackgroundColor="White" Padding="0" IsVisible="{Binding HaveMatches}">
-                                <Button x:Name="acceptButton" HeightRequest="48" WidthRequest="48"/>
-                            </Frame>
-                            <Frame CornerRadius="100" BackgroundColor="White" Padding="0" IsVisible="{Binding HaveMatches}">
-                                <Button x:Name="rejectButton" HeightRequest="48" WidthRequest="48"/>
-                            </Frame>
-                        </StackLayout>
+                        <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Orientation="Horizontal" Spacing="50" Margin="0,0,0,0">
+                                <Button x:Name="acceptButton" HeightRequest="64" WidthRequest="64" CornerRadius="100" BackgroundColor="White" Command="{Binding}" IsVisible="{Binding HaveMatches}"/>
+                            <Button x:Name="rejectButton" HeightRequest="64" WidthRequest="64" CornerRadius="100" BackgroundColor="White" Command="{Binding NextMatchCommand}" IsVisible="{Binding HaveMatches}"/>
+                        </StackLayout>  
                     </StackLayout>
                 </Grid>
             </Grid>

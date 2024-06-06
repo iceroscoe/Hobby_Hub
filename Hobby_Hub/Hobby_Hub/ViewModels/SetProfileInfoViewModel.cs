@@ -224,6 +224,7 @@ namespace Hobby_Hub.ViewModels
                     case "SetInterestsPage":
                         SelectedInterests = new ObservableCollection<Interest>();
                         Categories = await CategoryContext.GetCategoriesAsync();
+                        SearchText = null;
 
                         await Shell.Current.GoToAsync("SetInterestsPage");
                         break;
@@ -245,6 +246,8 @@ namespace Hobby_Hub.ViewModels
             {
                 ValidationMessage = ex.Message;
                 IsInvalidData = true;
+                await Task.Delay(2000);
+                IsInvalidData = false;
             }
             catch (Exception ex)
             {

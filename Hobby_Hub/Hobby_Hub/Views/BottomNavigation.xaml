@@ -35,36 +35,36 @@
                 <!-- Поиск -->
                 <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="0" Margin="0,-15,0,0">
                     <StackLayout.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="SearchPage" />
+                        <TapGestureRecognizer Tapped="SearchButtonTap" Command="{Binding GoToPageCommand}" CommandParameter="SearchPage" />
                     </StackLayout.GestureRecognizers>
-                    <Image Source="https://cdn-icons-png.flaticon.com/512/711/711319.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image x:Name="searchButtonImage" Source="https://cdn-icons-png.flaticon.com/512/711/711319.png" HeightRequest="24" WidthRequest="24"/>
                     <Label Text="Поиск" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
                 </StackLayout>
 
                 <!-- Чат -->
                 <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="1" Margin="0,-15,0,0">
                     <StackLayout.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="ChatPage" />
+                        <TapGestureRecognizer Tapped="ChatButtonTap" Command="{Binding GoToPageCommand}" CommandParameter="ChatPage" />
                     </StackLayout.GestureRecognizers>
-                    <Image Source="https://cdn-icons-png.flaticon.com/512/263/263051.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image x:Name="chatButtonImage" Source="https://cdn-icons-png.flaticon.com/512/263/263051.png" HeightRequest="24" WidthRequest="24"/>
                     <Label Text="Чат" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
                 </StackLayout>
 
                 <!-- События -->
                 <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="2" Margin="0,-15,0,0">
                     <StackLayout.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="EventsPage" />
+                        <TapGestureRecognizer Tapped="EventsButtonTap" Command="{Binding GoToPageCommand}" CommandParameter="EventsPage" />
                     </StackLayout.GestureRecognizers>
-                    <Image Source="https://cdn-icons-png.flaticon.com/512/3995/3995725.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image x:Name="eventsButtonImage" Source="https://cdn-icons-png.flaticon.com/512/3995/3995725.png" HeightRequest="24" WidthRequest="24"/>
                     <Label Text="События" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
                 </StackLayout>
 
                 <!-- Профиль -->
                 <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="3" Margin="0,-15,0,0">
                     <StackLayout.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToPageCommand}" CommandParameter="ProfilePage" />
+                        <TapGestureRecognizer Tapped="ProfileButtonTap" Command="{Binding GoToPageCommand}" CommandParameter="ProfilePage" />
                     </StackLayout.GestureRecognizers>
-                    <Image Source="https://cdn-icons-png.flaticon.com/256/552/552848.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image x:Name="profileButtonImage" Source="https://cdn-icons-png.flaticon.com/256/552/552848.png" HeightRequest="24" WidthRequest="24"/>
                     <Label Text="Профиль" FontSize="13" TextColor="Black" HorizontalOptions="Center" Margin="0,-5,0,0"/>
                 </StackLayout>
             </Grid>
