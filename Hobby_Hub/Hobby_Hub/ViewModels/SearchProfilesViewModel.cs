@@ -49,16 +49,12 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _haveMatches, value);
         }
 
+        public ICommand NextMatchCommand { get; }
         public SearchProfilesViewModel()
         {
+            NextMatchCommand = new Command(NextMatch);
             HaveMatches = false;
             InitializeMatches();
-            if (Matches.Count != 0 && Matches != null)
-            {
-                CurrentMatch = Matches[MatchesCounter];
-                SetPhotoBytes(CurrentMatch.Image);
-                HaveMatches = true;
-            }
         }
 
         private async void InitializeMatches()
@@ -67,8 +63,30 @@ namespace Hobby_Hub.ViewModels
             UserProfile currentUserProfile = currentUser.Profile;
 
             Matches = await MatchesContext.GetMatchesAsync(currentUserProfile.UserProfileId);
-            
+
+            if (Matches.Count != 0 && Matches != null)
+            {
+                CurrentMatch = Matches[MatchesCounter];
+                SetPhotoBytes(CurrentMatch.Image);
+                HaveMatches = true;
+            }
+
         }
+        private void NextMatch()
+        {
+            MatchesCounter++;
+            if (Matches.Count > MatchesCounter)
+            {
+                CurrentMatch = Matches[MatchesCounter];
+                SetPhotoBytes(CurrentMatch.Image);
+
+            }
+            else
+            {
+                HaveMatches = false;
+            }
+        }
+
         public void SetPhotoBytes(byte[] imageData)
         {
             if (imageData != null && imageData.Length > 0)

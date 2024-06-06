@@ -58,7 +58,6 @@ namespace Hobby_Hub.ViewModels
 
         public LoginViewModel()
         {
-
             LoginCommand = new Command(OnLoginClicked);
             TogglePasswordVisibilityCommand = new Command(TogglePasswordVisibility);
             GoToRegisterPageCommand = new Command(OnRegisterClicked);

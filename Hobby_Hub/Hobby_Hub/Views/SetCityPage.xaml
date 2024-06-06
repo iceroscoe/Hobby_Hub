@@ -45,22 +45,22 @@
             </StackLayout>
 
             <!-- City selection -->
-            <CollectionView Grid.Row="1" ItemsSource="{Binding Cities}" SelectionMode="Single" Margin="0,0,0,0">
-                <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <pancake:PancakeView CornerRadius="10" BackgroundColor="{Binding ContainerBackgroundColor}" Margin="0,0,0,0" Padding="10,7,0,7" IsVisible="{Binding IsVisible}">
-                            <pancake:PancakeView.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding BindingContext.SelectCityCommand, Source={x:Reference SetCityPageView}}" CommandParameter="{Binding CityName}"/>
-                            </pancake:PancakeView.GestureRecognizers>
-                            <Label Text="{Binding CityName}" TextColor="{Binding ContainerTextColor}" FontSize="14" Margin="0,0,0,0" VerticalTextAlignment="Center"/>
-                        </pancake:PancakeView>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+            <ScrollView Grid.Row="1" Margin="0,10,0,0">
+                <StackLayout Grid.Row="1" BindableLayout.ItemsSource="{Binding Cities}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
 
+                            <pancake:PancakeView CornerRadius="10" BackgroundColor="{Binding ContainerBackgroundColor}" Margin="0,0,0,0" Padding="10,7,0,7" IsVisible="{Binding IsVisible}">
+                                <pancake:PancakeView.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding BindingContext.SelectCityCommand, Source={x:Reference SetCityPageView}}" CommandParameter="{Binding CityName}"/>
+                                </pancake:PancakeView.GestureRecognizers>
+                                <Label Text="{Binding CityName}" TextColor="{Binding ContainerTextColor}" FontSize="14" Margin="0,0,0,0" VerticalTextAlignment="Center"/>
+                            </pancake:PancakeView>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </StackLayout>
+            </ScrollView>
+            
             <Frame Grid.Row="2" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,0,0,0" VerticalOptions="Center">
                 <StackLayout>
                     <Label Text="{Binding ValidationMessage}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White" />
@@ -75,10 +75,10 @@
                 TextColor="White"
                 HorizontalOptions="Center"
                 VerticalOptions="End"
-                WidthRequest="150"
-                HeightRequest="40"
+                WidthRequest="200"
+                HeightRequest="48"
                 CornerRadius="20"
-                Margin="0,10,0,10"
+                Margin="0,10,0,5"
                 Padding="0" />
         </Grid>
     </ContentPage.Content>

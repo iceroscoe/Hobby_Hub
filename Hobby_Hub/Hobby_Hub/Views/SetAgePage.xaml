@@ -57,22 +57,25 @@
                     Keyboard="Numeric" />
             </pancake:PancakeView>
 
-            <Frame IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0">
-                <StackLayout>
-                    <Label Text="{Binding ValidationMessage}" HorizontalOptions="Center" TextColor="White" />
-                </StackLayout>
-            </Frame>
-            
-            <!-- Кнопка Далее -->
-            <Button Text="Далее"
-                    Command="{Binding GoToPageCommand}"
-                    CommandParameter="SetGenderPage"
-                    BackgroundColor="Black"
-                    TextColor="White"
-                    HorizontalOptions="Center"
-                    WidthRequest="200"
-                    CornerRadius="20"
-                    Margin="0,80,0,0" />
+            <Grid>
+                <Frame Grid.Row="0" IsVisible="{Binding IsInvalidData}" BackgroundColor="Red" Padding="5" CornerRadius="5" Margin="0,5,0,0" VerticalOptions="Start">
+                    <StackLayout>
+                        <Label Text="{Binding ValidationMessage}" HorizontalOptions="Center" TextColor="White" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Кнопка Далее -->
+                <Button Grid.Row="0" Text="Дaлее"
+                        Command="{Binding GoToPageCommand}"
+                        CommandParameter="SetGenderPage"
+                        BackgroundColor="Black"
+                        TextColor="White"
+                        HorizontalOptions="Center"
+                        WidthRequest="200"
+                        CornerRadius="20"
+                        Margin="0,300,0,0" />
+               
+            </Grid>
         </StackLayout>
     </ContentPage.Content>
 </ContentPage>
