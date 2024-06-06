@@ -52,8 +52,18 @@
 
         <!-- Chat Area -->
         <ScrollView VerticalOptions="FillAndExpand">
-            <StackLayout Padding="10" VerticalOptions="EndAndExpand" BindableLayout.ItemsSource="{Binding Messages}">
-               
+            <StackLayout Padding="10" VerticalOptions="EndAndExpand">
+                <BindableLayout.ItemsSource>
+                    <MultiBinding Converter="{StaticResource MessageColorConverter}">
+                        <Binding Path="Messages" />
+                        <Binding Path="CurrentUser" />
+                    </MultiBinding>
+                </BindableLayout.ItemsSource>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding MessageText}" TextColor="{Binding MessageColor}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
             </StackLayout>
         </ScrollView>
 
@@ -66,9 +76,9 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Entry Placeholder="Сообщение" TextColor="Black" Grid.Column="0" Text="{Binding .}" />
+            <Entry Placeholder="Сообщение" TextColor="Black" Grid.Column="0" Text="{Binding MessageText}" />
             <ImageButton Source="https://cdn-icons-png.flaticon.com/128/659/659774.png" WidthRequest="25" HeightRequest="25" Grid.Column="1" BackgroundColor="Transparent" Margin="5,0"/>
-            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/10322/10322482.png" WidthRequest="25" HeightRequest="25" Grid.Column="2" BackgroundColor="Transparent" Command=""/>
+            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/10322/10322482.png" WidthRequest="25" HeightRequest="25" Grid.Column="2" BackgroundColor="Transparent"/>
         </Grid>
     </StackLayout>
 </ContentPage>
