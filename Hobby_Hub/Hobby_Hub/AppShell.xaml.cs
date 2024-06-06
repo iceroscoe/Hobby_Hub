@@ -45,6 +45,9 @@ namespace Hobby_Hub
 
             Routing.RegisterRoute(nameof(ChatPage), typeof(ChatPage));
 
+
+            Routing.RegisterRoute(nameof(ProfileEditPage), typeof(ProfileEditPage));
+
         }
 
         private async void OnMenuItemClicked(object sender, EventArgs e)

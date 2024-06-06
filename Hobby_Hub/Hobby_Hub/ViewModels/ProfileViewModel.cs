@@ -1,8 +1,11 @@
 ﻿using Hobby_Hub.Models;
+using Hobby_Hub.Views;
+using Rg.Plugins.Popup.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Input;
 using Xamarin.Forms;
 
@@ -28,16 +31,16 @@ namespace Hobby_Hub.ViewModels
         public ProfileViewModel()
         {
             InitializeCurrentUser();
+            ShowProfileEditPopupCommand = new Command(async () => await ShowProfileEditPopup());
         }
 
         private async void InitializeCurrentUser()
         {
-
             User currentUser = await CurrentUser.getInstance();
             CurrentUserProfile = currentUser.Profile;
             SetPhotoBytes(CurrentUserProfile.Image);
-
         }
+
         public void SetPhotoBytes(byte[] imageData)
         {
             if (imageData != null && imageData.Length > 0)
@@ -48,6 +51,13 @@ namespace Hobby_Hub.ViewModels
             {
                 Photo = null;
             }
+        }
+
+        public ICommand ShowProfileEditPopupCommand { get; }
+
+        private async Task ShowProfileEditPopup()
+        {
+            await PopupNavigation.Instance.PushAsync(new ProfileEditPage());
         }
     }
 }

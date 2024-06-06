@@ -95,5 +95,21 @@ namespace Hobby_Hub.Models
             }
             return null;
         }
+
+        public static async Task SendMessageAsync(int chatId, int senderId, string chatText)
+        {
+            DateTime currentTime = DateTime.UtcNow;
+
+            int messageId = await CreateMessageAsync(senderId, chatText, currentTime);
+
+            var query = "INSERT INTO chatmessage (chatid, messageid) VALUES (@ChatId, @MessageId)";
+            var parameters = new NpgsqlParameter[]
+            {
+                new NpgsqlParameter("@ChatId", chatId),
+                new NpgsqlParameter("@MessageId", messageId)
+            };
+
+            await _connector.ExecuteNonQueryAsync(query, parameters);
+        }
     }
 }

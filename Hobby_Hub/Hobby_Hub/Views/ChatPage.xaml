@@ -47,12 +47,10 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <ImageButton Source="https://img.icons8.com/ios-filled/80/FFFFFF/back.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="0" VerticalOptions="Center" Margin="0,0,10,0" />
                     <Label Text="Чат" FontSize="18" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Grid.Column="1" Margin="0,0,0,0"/>
-                    <ImageButton Source="https://img.icons8.com/ios/50/FFFFFF/search--v1.png" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent" Grid.Column="2" VerticalOptions="Center" />
                 </Grid>
 
                 <!-- Chat list section -->
