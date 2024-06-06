@@ -59,6 +59,23 @@ namespace Hobby_Hub.Models
                 }
         }
 
+
+        public async Task<object> ExecuteScalarAsync(string query, NpgsqlParameter[] parameters = null)
+        {
+            using (var connection = new NpgsqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                using (var cmd = new NpgsqlCommand(query, connection))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+                    }
+                    return await cmd.ExecuteScalarAsync();
+                }
+            }
+        }
+
         // Для выполнения SQL-запросов, которые возвращают набор результатов
         public async Task<NpgsqlDataReader> ExecuteReaderAsync(string query)
         {
@@ -66,6 +83,15 @@ namespace Hobby_Hub.Models
             await connection.OpenAsync();
             var cmd = new NpgsqlCommand(query, connection);
             return await cmd.ExecuteReaderAsync();
+        }
+
+        public async Task<NpgsqlDataReader> ExecuteReaderAsync(string query, NpgsqlParameter[] parameters)
+        {
+            var connection = new NpgsqlConnection(connectionString);
+            await connection.OpenAsync();
+            var cmd = new NpgsqlCommand(query, connection);
+            cmd.Parameters.AddRange(parameters);
+            return await cmd.ExecuteReaderAsync(System.Data.CommandBehavior.CloseConnection);
         }
     }
 }

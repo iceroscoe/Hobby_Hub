@@ -1,0 +1,80 @@
+﻿<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             xmlns:local="clr-namespace:Hobby_Hub.Views"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView"
+             x:Class="Hobby_Hub.Views.MessagesPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource CommonPageBackground}">
+
+
+    <!-- Page Content -->
+    <StackLayout VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+        <!-- Header -->
+        <Grid>
+            <!-- Header with Back button and Profile picture -->
+            <Grid Padding="10" ColumnSpacing="10" BackgroundColor="White">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Back button -->
+                <ImageButton Source="https://img.icons8.com/ios-filled/50/000000/back.png"
+                         WidthRequest="24"
+                         HeightRequest="24"
+                         BackgroundColor="Transparent"
+                         Grid.Column="0"
+                         VerticalOptions="Center"
+                          />
+
+                <!-- Profile picture -->
+                <pancake:PancakeView HeightRequest="50" WidthRequest="50" CornerRadius="25" IsClippedToBounds="True" Grid.Column="1" VerticalOptions="Center">
+                    <Image Source="https://avatars.mds.yandex.net/get-shedevrum/12365046/42de43b0cd0e11ee98f36a675b13996c/orig" Aspect="AspectFill" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
+                </pancake:PancakeView>
+
+                <!-- Labels -->
+                <StackLayout Grid.Column="2" VerticalOptions="Center" Margin="0,0,0,5">
+                    <Label Text="Макс Максбетов" FontAttributes="Bold" TextColor="Black" />
+                    <Label Text="В сети" FontSize="Small" TextColor="Green" Margin="0,-10"/>
+                </StackLayout>
+            </Grid>
+        </Grid>
+
+        <!-- Chat Area -->
+        <ScrollView VerticalOptions="FillAndExpand">
+            <StackLayout Padding="10" VerticalOptions="EndAndExpand">
+                <!-- Incoming Message -->
+                <Frame BackgroundColor="Purple" CornerRadius="10" Padding="10" Margin="0,0,40,5" HorizontalOptions="Start">
+                    <Label Text="Я посадил платину, чтобы забрать его синюю кепку" TextColor="White" />
+                </Frame>
+                <!-- Outgoing Message -->
+                <Frame BackgroundColor="LightSkyBlue" CornerRadius="10" Padding="10" Margin="40,0,0,5" HorizontalOptions="End">
+                    <Label Text="нееееееееееееееееееееееееееееееееееееееееееееееееееееет!" TextColor="White" />
+                </Frame>
+                <!-- Outgoing Message -->
+                <Frame BackgroundColor="LightSkyBlue" CornerRadius="10" Padding="10" Margin="40,0,0,5" HorizontalOptions="End">
+                    <Label Text="неееееееееееет!" TextColor="White" />
+                </Frame>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Message Entry -->
+        <Grid Padding="5" BackgroundColor="White">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Entry Placeholder="Сообщение" TextColor="Black" Grid.Column="0" />
+            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/659/659774.png" WidthRequest="25" HeightRequest="25" Grid.Column="1" BackgroundColor="Transparent" Margin="5,0"/>
+            <ImageButton Source="https://cdn-icons-png.flaticon.com/128/10322/10322482.png" WidthRequest="25" HeightRequest="25" Grid.Column="2" BackgroundColor="Transparent"/>
+        </Grid>
+    </StackLayout>
+</ContentPage>
