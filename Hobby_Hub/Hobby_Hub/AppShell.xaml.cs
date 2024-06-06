@@ -41,6 +41,11 @@ namespace Hobby_Hub
 
             Routing.RegisterRoute(nameof(PreviewPage), typeof(PreviewPage));
 
+            Routing.RegisterRoute(nameof(MessagesPage), typeof(MessagesPage));
+
+            Routing.RegisterRoute(nameof(ChatPage), typeof(ChatPage));
+
+
             Routing.RegisterRoute(nameof(ProfileEditPage), typeof(ProfileEditPage));
 
         }

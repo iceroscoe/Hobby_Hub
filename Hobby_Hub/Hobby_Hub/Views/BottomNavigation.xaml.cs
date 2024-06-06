@@ -22,10 +22,10 @@ namespace Hobby_Hub.Views
 		{
             InitializeComponent();
 
-            var searchButtonImage = this.FindByName<Image>("searchButtonImage");
-            var chatButtonImage = this.FindByName<Image>("chatButtonImage");
-            var eventsButtonImage = this.FindByName<Image>("eventsButtonImage");
-            var profileButtonImage = this.FindByName<Image>("profileButtonImage");
+            searchButtonImage = this.FindByName<Image>("searchButtonImage");
+            chatButtonImage = this.FindByName<Image>("chatButtonImage");
+            eventsButtonImage = this.FindByName<Image>("eventsButtonImage");
+            profileButtonImage = this.FindByName<Image>("profileButtonImage");
 
 
             searchButtonImage.Source = ImageSource.FromResource("Hobby_Hub.img.search_icon_white.png");

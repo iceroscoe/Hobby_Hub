@@ -1,7 +1,12 @@
 ﻿using Hobby_Hub.Models;
+using Hobby_Hub.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using Xamarin.Forms;
 
 namespace Hobby_Hub.ViewModels
 {
@@ -21,8 +26,11 @@ namespace Hobby_Hub.ViewModels
             set => SetProperty(ref _isChatListEmpty, value);
         }
 
+        public ICommand GoToChatCommand { get; }
         public ChatViewModel()
         {
+            GoToChatCommand = new Command<int>(async (chatId) => await GoToChat(chatId));
+
             InitializeChats();
         }
 
@@ -34,6 +42,16 @@ namespace Hobby_Hub.ViewModels
             Chats = await Chat.GetChatsByProfileIdAsync(currentUserProfile.UserProfileId);
             IsChatListEmpty = Chats.Count == 0;
         }
+
+        public async Task GoToChat(int chatId)
+        {
+            MessagesViewModel viewModel = new MessagesViewModel(chatId);
+            MessagesPage messagesPage = new MessagesPage();
+            messagesPage.BindingContext = viewModel;
+            await Shell.Current.Navigation.PushAsync(messagesPage);
+        }
+
+
     }
 
 }

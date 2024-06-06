@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Hobby_Hub.ViewModels;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,8 +38,8 @@ namespace Hobby_Hub.Views
             {
                 BottomNavigation.profileButtonImage.Source = ImageSource.FromResource("Hobby_Hub.img.profile_icon_black.png");
             }
-
         }
+ 
 
     }
 }
