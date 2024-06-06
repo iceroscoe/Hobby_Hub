@@ -1,4 +1,5 @@
 ﻿using Hobby_Hub.Models;
+using Hobby_Hub.Services;
 using Hobby_Hub.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -45,10 +46,8 @@ namespace Hobby_Hub.ViewModels
 
         public async Task GoToChat(int chatId)
         {
-            MessagesViewModel viewModel = new MessagesViewModel(chatId);
-            MessagesPage messagesPage = new MessagesPage();
-            messagesPage.BindingContext = viewModel;
-            await Shell.Current.Navigation.PushAsync(messagesPage);
+            ChatIdHolder.CurrentChatId = chatId;
+            await Shell.Current.GoToAsync("MessagesPage");
         }
 
 

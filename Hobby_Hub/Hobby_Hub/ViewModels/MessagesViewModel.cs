@@ -1,4 +1,5 @@
 ﻿using Hobby_Hub.Models;
+using Hobby_Hub.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -40,18 +41,18 @@ namespace Hobby_Hub.ViewModels
         }
 
         public ICommand SendMessageCommand { get; }
-        public MessagesViewModel(int chatId) 
+        public MessagesViewModel() 
         {
             SendMessageCommand = new Command(SendMessage);
-            IdChat = chatId;
+            IdChat = ChatIdHolder.CurrentChatId;
             InitializeCurrentChat();
-            Messages = new ObservableCollection<ChatMessage>();
-            Messages = CurrentChat.Messages;
+          
         }
             
         private async void InitializeCurrentChat()
         {
             CurrentChat = await Chat.GetChatByIdAsync(IdChat);
+            Messages = CurrentChat.Messages;
         }
 
         private async void SendMessage()

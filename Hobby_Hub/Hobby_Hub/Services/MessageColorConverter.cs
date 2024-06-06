@@ -7,19 +7,23 @@ using Xamarin.Forms;
 
 namespace Hobby_Hub.Services
 {
-    public class MessageColorConverter : IMultiValueConverter
+    public class MessageColorConverter : IValueConverter
     {
-        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            if (values.Length < 2 || !(values[0] is int senderId) || !(values[1] is int currentUserId))
-                return null;
+            if (!(value is ChatMessage chatMessage))
+                return Color.Black; // Default color
 
-            return senderId == currentUserId ? Color.Blue : Color.Red;
+            // Check if the message sender is the current user profile
+            bool isCurrentUser = chatMessage.SenderId == CurrentUser.getInstance().Result.Profile.UserProfileId;
+
+            // Set color based on the sender
+            return isCurrentUser ? Color.Blue : Color.Red;
         }
 
-        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            throw new NotImplementedException();
+            throw new NotSupportedException();
         }
     }
 }

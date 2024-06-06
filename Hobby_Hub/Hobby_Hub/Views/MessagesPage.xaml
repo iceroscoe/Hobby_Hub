@@ -3,15 +3,24 @@
              xmlns:d="http://xamarin.com/schemas/2014/forms/design"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Hobby_Hub.ViewModels"
+             xmlns:serv="clr-namespace:Hobby_Hub.Services"
              xmlns:local="clr-namespace:Hobby_Hub.Views"
-             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView" x:DataType="vm:MessagesViewModel"
+             xmlns:pancake="clr-namespace:Xamarin.Forms.PancakeView;assembly=Xamarin.Forms.PancakeView" 
              x:Class="Hobby_Hub.Views.MessagesPage"
              Shell.NavBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
              Background="{StaticResource CommonPageBackground}"
              >
-
-
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <serv:MessageColorConverter x:Key="MessageColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <ContentPage.BindingContext>
+        <vm:MessagesViewModel/>
+    </ContentPage.BindingContext>
+    
 
     <!-- Page Content -->
     <StackLayout VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
@@ -55,14 +64,11 @@
             <StackLayout Padding="10" VerticalOptions="EndAndExpand" BindableLayout.ItemsSource="{Binding Messages}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate>
-
-                        <Label Text="{Binding MessageText}" TextColor="Black" />
-
+                        <Label Text="{Binding ChatText}" TextColor="{Binding ., Converter={StaticResource MessageColorConverter}}" />
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </StackLayout>
         </ScrollView>
-
         <!-- Message Entry -->
         <Grid Padding="5" BackgroundColor="White">
             <Grid.ColumnDefinitions>
